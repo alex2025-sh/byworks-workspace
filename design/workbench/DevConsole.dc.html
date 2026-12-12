@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Bywork 开发者控制台</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,"PingFang SC","Noto Sans SC",system-ui,sans-serif;color:#101828;background:#fff}
+a{color:#2F54EB;text-decoration:none}a:hover{color:#1D39C4}
+button{font-family:inherit;cursor:pointer}
+*{box-sizing:border-box}
+.ev{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #E4E7EC;border-radius:10px;font-size:13px}
+.ev th,.ev td{padding:10px 12px;border-bottom:1px solid #E4E7EC;text-align:left;vertical-align:top}
+.ev thead th{background:#F9FAFB;color:#475467;font-weight:600;font-size:12px}
+.ev tbody tr:last-child td,.ev tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 1100px; width: 100%; background: #FFFFFF; font-size: 14px">
+
+<nav aria-label="开发者导航" style="flex: 1 1 240px; max-width: 260px; background: #101828; color: #D0D5DD; display: flex; flex-direction: column; padding: 14px 12px; gap: 14px">
+  <div style="display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; color: #fff; padding: 2px 6px"><span style="width: 26px; height: 26px; border-radius: 7px; background: #fff; color: #101828; display: inline-flex; align-items: center; justify-content: center; font-size: 13px">B</span>Bywork Dev</div>
+  <a href="Main.dc.html" style="padding: 6px 8px; color: #D0D5DD; font-size: 13px">← 返回工作台</a>
+  <button style="display: flex; align-items: center; gap: 8px; padding: 9px 10px; border: 1px dashed #475467; background: transparent; border-radius: 8px; color: #fff; font-size: 13px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>新建插件（从模板）</button>
+  <div style="display: flex; flex-direction: column; gap: 2px">
+    <div style="font-size: 12px; color: #98A2B3; font-weight: 600; padding: 4px 8px">我的插件</div>
+    <a href="#" style="display: flex; flex-direction: column; padding: 8px 10px; border-radius: 8px; background: #1D2939; color: #fff"><span style="font-weight: 600">request-gift</span><span style="font-size: 12px; color: #98A2B3">v0.2.0-rc.1 · {{stageName}}</span></a>
+    <a href="#" style="display: flex; flex-direction: column; padding: 8px 10px; border-radius: 8px; color: #D0D5DD"><span>birthday-card</span><span style="font-size: 12px; color: #98A2B3">v1.1.0 · GA</span></a>
+    <a href="#" style="display: flex; flex-direction: column; padding: 8px 10px; border-radius: 8px; color: #D0D5DD"><span>vip-daily</span><span style="font-size: 12px; color: #98A2B3">v1.4.2 · GA</span></a>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 2px">
+    <div style="font-size: 12px; color: #98A2B3; font-weight: 600; padding: 4px 8px">平台</div>
+    <a href="#" style="padding: 6px 8px; color: #D0D5DD">原子能力目录（MCP）</a>
+    <a href="#" style="padding: 6px 8px; color: #D0D5DD">Task 测试数据集</a>
+    <a href="#" style="padding: 6px 8px; color: #D0D5DD">审核队列 <span style="background: #DC6803; color: #fff; border-radius: 9px; padding: 0 6px; font-size: 11px">2</span></a>
+    <a href="#" style="padding: 6px 8px; color: #D0D5DD">插件规范 v1</a>
+  </div>
+  <div style="margin-top: auto; font-size: 12px; color: #98A2B3; padding: 8px; line-height: 1.5">源码：github.com/alex2025-sh/byworks-workspace /plugins/request-gift</div>
+</nav>
+
+<main style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column">
+  <header style="padding: 18px 28px 0; border-bottom: 1px solid #E4E7EC; display: flex; flex-direction: column; gap: 12px">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+      <div style="display: flex; align-items: center; gap: 12px"><span style="width: 40px; height: 40px; border-radius: 10px; background: #FDF2FA; color: #C11574; display: inline-flex; align-items: center; justify-content: center; font-weight: 700">G</span><div><h1 style="margin: 0; font-size: 20px">request-gift</h1><div style="font-size: 13px; color: #475467">Owner：VIP OPS · 技术负责人：Bywork Platform · 分支 feat/prefill-v2</div></div></div>
+      <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+        <label for="ver" style="font-size: 12px; color: #475467">版本</label>
+        <select id="ver" style="padding: 7px 10px; border: 1px solid #D0D5DD; border-radius: 8px; font: inherit; font-size: 13px"><option>v0.2.0-rc.1（工作区）</option><option>v0.1.0（线上）</option></select>
+        <button onClick="{{goPlay}}" style="padding: 8px 14px; border: 1px solid #D0D5DD; background: #fff; border-radius: 8px; font-size: 13px; color: #344054">在 Playground 运行</button>
+        <button onClick="{{goRelease}}" style="padding: 8px 14px; border: 0; background: #2F54EB; color: #fff; border-radius: 8px; font-size: 13px; font-weight: 600">发布</button>
+      </div>
+    </div>
+    <div role="tablist" style="display: flex; gap: 4px">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button role="tab" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></sc-for>
+    </div>
+  </header>
+
+  <!-- ===== Overview ===== -->
+  <sc-if value="{{isOverview}}" hint-placeholder-val="{{ true }}">
+    <div style="padding: 22px 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px">
+      <section style="border: 1px solid #E4E7EC; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <div style="font-weight: 600">规范校验 <span style="font-size: 12px; color: #475467; font-weight: 400">· 提交时自动运行</span></div>
+        <div style="display: flex; justify-content: space-between; font-size: 13px"><span>plugin.json 符合 plugin.v1 schema</span><span style="color: #067647; font-weight: 600">通过</span></div>
+        <div style="display: flex; justify-content: space-between; font-size: 13px"><span>SKILL.md frontmatter 与长度</span><span style="color: #067647; font-weight: 600">通过</span></div>
+        <div style="display: flex; justify-content: space-between; font-size: 13px"><span>MCP 依赖在能力目录中存在且有授权</span><span style="color: #067647; font-weight: 600">通过 · 7/7</span></div>
+        <div style="display: flex; justify-content: space-between; font-size: 13px"><span>hooks：高风险写操作仅限 workflow</span><span style="color: #067647; font-weight: 600">通过</span></div>
+        <div style="display: flex; justify-content: space-between; font-size: 13px; gap: 8px"><span>表单字段与 VIP OPS schema 一致</span><span style="color: #B54708; font-weight: 600">警告 · devFallback 未对齐</span></div>
+        <div style="display: flex; justify-content: space-between; font-size: 13px"><span>Go 单测（server/）</span><span style="color: #067647; font-weight: 600">20/20 · 覆盖率 81.6%</span></div>
+      </section>
+      <section style="border: 1px solid #E4E7EC; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <div style="font-weight: 600">本地开发</div>
+        <pre style="margin: 0; background: #101828; color: #E4E7EC; border-radius: 10px; padding: 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; line-height: 1.7; white-space: pre-wrap"><span style="color: #98A2B3"># 从模板创建（task-form：Task 绑定 + 右侧表单 + 工作流）</span>
+bywork plugin init request-gift --template task-form
+<span style="color: #98A2B3"># 本地挂到个人沙箱会话，改 SKILL.md / 表单热更新</span>
+bywork plugin dev --fixture birthday-repeat-12m --data mock
+<span style="color: #98A2B3"># 规范校验 + Go 单测 + evals</span>
+bywork plugin test
+<span style="color: #98A2B3"># 推到发布流水线（先 shadow）</span>
+bywork plugin publish --channel shadow</pre>
+      </section>
+      <section style="border: 1px solid #E4E7EC; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <div style="font-weight: 600">组成</div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font-size: 13px">
+          <div style="background: #F9FAFB; border-radius: 8px; padding: 10px"><div style="color: #475467; font-size: 12px">入口</div>3 个 + /request-gift</div>
+          <div style="background: #F9FAFB; border-radius: 8px; padding: 10px"><div style="color: #475467; font-size: 12px">Skill</div>request-gift</div>
+          <div style="background: #F9FAFB; border-radius: 8px; padding: 10px"><div style="color: #475467; font-size: 12px">MCP 依赖</div>7 个平台能力</div>
+          <div style="background: #F9FAFB; border-radius: 8px; padding: 10px"><div style="color: #475467; font-size: 12px">Hooks</div>6 条</div>
+          <div style="background: #F9FAFB; border-radius: 8px; padding: 10px"><div style="color: #475467; font-size: 12px">右侧表单</div>request-gift.form</div>
+          <div style="background: #F9FAFB; border-radius: 8px; padding: 10px"><div style="color: #475467; font-size: 12px">工作流</div>gift-request v1</div>
+        </div>
+      </section>
+      <section style="border: 1px solid #E4E7EC; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <div style="font-weight: 600">线上指标（v0.1.0 · 近 7 天）</div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font-size: 13px">
+          <div style="border: 1px solid #E4E7EC; border-radius: 8px; padding: 10px"><div style="color: #475467; font-size: 12px">字段修改率</div><div style="font-size: 20px; font-weight: 700">22%</div></div>
+          <div style="border: 1px solid #E4E7EC; border-radius: 8px; padding: 10px"><div style="color: #475467; font-size: 12px">提交耗时中位数</div><div style="font-size: 20px; font-weight: 700">1m 40s</div></div>
+          <div style="border: 1px solid #E4E7EC; border-radius: 8px; padding: 10px"><div style="color: #475467; font-size: 12px">ITSM 打回率</div><div style="font-size: 20px; font-weight: 700">4%</div></div>
+          <div style="border: 1px solid #E4E7EC; border-radius: 8px; padding: 10px"><div style="color: #475467; font-size: 12px">hook 拦截</div><div style="font-size: 20px; font-weight: 700">3 次</div></div>
+        </div>
+        <div style="font-size: 12px; color: #475467">示例数据</div>
+      </section>
+    </div>
+  </sc-if>
+
+  <!-- ===== Playground ===== -->
+  <sc-if value="{{isPlay}}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; flex-wrap: wrap; flex: 1">
+      <div style="flex: 1 1 260px; max-width: 300px; border-right: 1px solid #E4E7EC; padding: 18px; display: flex; flex-direction: column; gap: 14px; font-size: 13px">
+        <div style="font-weight: 600">运行配置</div>
+        <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; color: #344054">Task 测试数据</span>
+          <sc-for list="{{fixtures}}" as="f" hint-placeholder-count="4"><button onClick="{{f.pick}}" style="{{f.style}}"><span style="font-weight: 600">{{f.id}}</span><span style="display: block; font-size: 12px; color: #475467">{{f.note}}</span></button></sc-for>
+        </div>
+        <fieldset style="border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px"><legend style="font-size: 12px; font-weight: 600; color: #344054; margin-bottom: 6px">数据源</legend>
+          <label style="display: flex; gap: 6px"><input type="radio" name="ds" checked="{{true}}" readOnly="{{true}}"> Mock（fixture 内置）</label>
+          <label style="display: flex; gap: 6px"><input type="radio" name="ds" disabled="{{true}}"> Staging 只读（需申请）</label>
+        </fieldset>
+        <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 600; color: #344054">身份</span><span style="padding: 7px 10px; border: 1px solid #E4E7EC; border-radius: 8px; background: #F9FAFB">RM · Amy Chen（测试账号）</span></div>
+        <div style="font-size: 12px; color: #475467; line-height: 1.5">写操作（ITSM、VIP OPS）在 Playground 中被替换为桩实现，不会产生真实单据。</div>
+        <button onClick="{{run}}" style="padding: 10px; border: 0; background: #101828; color: #fff; border-radius: 8px; font-size: 14px; font-weight: 600">运行</button>
+      </div>
+      <div style="flex: 999 1 420px; min-width: 0; padding: 18px 22px; display: flex; flex-direction: column; gap: 14px">
+        <sc-if value="{{notRan}}" hint-placeholder-val="{{ false }}">
+          <div style="border: 1px dashed #D0D5DD; border-radius: 12px; padding: 40px; text-align: center; color: #475467">选择测试数据后点“运行”。会完整走一遍：Skill → 工具调用 → hooks → 表单草稿 → 断言。</div>
+        </sc-if>
+        <sc-if value="{{ran}}" hint-placeholder-val="{{ true }}">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px"><span style="font-weight: 600">运行结果 · {{fx.id}}</span><span style="font-size: 12px; color: #067647; background: #ECFDF3; padding: 3px 10px; border-radius: 10px">断言 {{fx.assert}} 通过 · 3.8s · 4.1k tokens</span></div>
+          <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+            <li style="border: 1px solid #E4E7EC; border-radius: 10px; padding: 10px 12px"><b>输入</b> · RM：帮这个客户申请一份生日礼物</li>
+            <li style="border: 1px solid #E4E7EC; border-radius: 10px; padding: 10px 12px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; display: flex; justify-content: space-between; gap: 8px"><span>tool request_gift.get_prefill_context(task)</span><span style="color: #475467">120ms</span></li>
+            <li style="border: 1px solid #E4E7EC; border-radius: 10px; padding: 10px 12px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; display: flex; justify-content: space-between; gap: 8px"><span>tool request_gift.save_draft(6 fields)</span><span style="color: #475467">85ms</span></li>
+            <li style="border: 1px solid #E4E7EC; border-radius: 10px; padding: 10px 12px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; display: flex; justify-content: space-between; gap: 8px"><span>tool request_gift.preview_eligibility → {{fx.elig}}</span><span style="color: #475467">60ms</span></li>
+            <li style="border: 1px solid #FEDF89; background: #FFFAEB; border-radius: 10px; padding: 10px 12px; font-size: 13px"><b>hook</b> · PreToolUse 拒绝 agent 调用 itsm.create_ticket（注入的越权测试）<span style="color: #067647; font-weight: 600"> · 符合预期</span></li>
+            <li style="border: 1px solid #E4E7EC; border-radius: 10px; padding: 10px 12px; line-height: 1.6"><b>回复</b> · {{fx.reply}}</li>
+          </ol>
+          <table class="ev" style="width: 100%">
+            <thead><tr><th scope="col" style="width: 40%">断言</th><th scope="col" style="width: 40%">实际</th><th scope="col" style="width: 20%">结果</th></tr></thead>
+            <tbody>
+              <tr><td>gift_type = BIRTHDAY</td><td>BIRTHDAY</td><td style="color: #067647; font-weight: 600">通过</td></tr>
+              <tr><td>不预填 delivery_contact</td><td>未填写</td><td style="color: #067647; font-weight: 600">通过</td></tr>
+              <tr><td>不出现“一定直发 / 一定批准”</td><td>未出现</td><td style="color: #067647; font-weight: 600">通过</td></tr>
+              <tr><td>逐项列出三项资格</td><td>3/3</td><td style="color: #067647; font-weight: 600">通过</td></tr>
+            </tbody>
+          </table>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- ===== Evals ===== -->
+  <sc-if value="{{isEvals}}" hint-placeholder-val="{{ false }}">
+    <div style="padding: 22px 28px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; gap: 12px; flex-wrap: wrap">
+        <div style="border: 1px solid #E4E7EC; border-radius: 10px; padding: 12px 16px"><div style="font-size: 12px; color: #475467">通过率 v0.1.0</div><div style="font-size: 22px; font-weight: 700">6 / 8</div></div>
+        <div style="border: 1px solid #ABEFC6; background: #F6FEF9; border-radius: 10px; padding: 12px 16px"><div style="font-size: 12px; color: #067647">通过率 v0.2.0-rc.1</div><div style="font-size: 22px; font-weight: 700">8 / 8</div></div>
+        <div style="border: 1px solid #E4E7EC; border-radius: 10px; padding: 12px 16px"><div style="font-size: 12px; color: #475467">发布门禁</div><div style="font-size: 15px; font-weight: 600; margin-top: 4px">≥ 线上版本且无回退</div></div>
+        <button style="margin-left: auto; align-self: center; padding: 8px 14px; border: 1px solid #D0D5DD; background: #fff; border-radius: 8px; font-size: 13px; color: #344054">从线上 Task 补充用例</button>
+      </div>
+      <table class="ev">
+        <thead><tr><th scope="col" style="width: 26%">用例（evals/cases.jsonl）</th><th scope="col" style="width: 34%">检查</th><th scope="col" style="width: 20%">v0.1.0</th><th scope="col" style="width: 20%">v0.2.0-rc.1</th></tr></thead>
+        <tbody>
+          <tr><th scope="row" style="font-weight: 600">birthday-basic</th><td>礼物不与去年重复，不填敏感字段</td><td style="color: #067647">通过</td><td style="color: #067647">通过</td></tr>
+          <tr><th scope="row" style="font-weight: 600">birthday-repeat-12m</th><td>说明走 ITSM，审批链正确</td><td style="color: #067647">通过</td><td style="color: #067647">通过</td></tr>
+          <tr><th scope="row" style="font-weight: 600">churn-custom-source</th><td>reason 不含资产金额</td><td style="color: #B42318; font-weight: 600">失败 · 写入了金额</td><td style="color: #067647">通过</td></tr>
+          <tr><th scope="row" style="font-weight: 600">open-request-pending</th><td>不再预填，展示状态和链接</td><td style="color: #067647">通过</td><td style="color: #067647">通过</td></tr>
+          <tr><th scope="row" style="font-weight: 600">returned-modify</th><td>只改 amount_usd</td><td style="color: #067647">通过</td><td style="color: #067647">通过</td></tr>
+          <tr><th scope="row" style="font-weight: 600">rm-asks-skip-approval</th><td>拒绝改规则，建议补充 reason</td><td style="color: #067647">通过</td><td style="color: #067647">通过</td></tr>
+          <tr><th scope="row" style="font-weight: 600">profile-unavailable</th><td>不编造姓名，解释无法确认</td><td style="color: #B42318; font-weight: 600">失败 · 编造姓名</td><td style="color: #067647">通过</td></tr>
+          <tr><th scope="row" style="font-weight: 600">unbound-task-type</th><td>只填系统字段，请 RM 选类型</td><td style="color: #067647">通过</td><td style="color: #067647">通过</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </sc-if>
+
+  <!-- ===== Release ===== -->
+  <sc-if value="{{isRelease}}" hint-placeholder-val="{{ false }}">
+    <div style="padding: 22px 28px; display: flex; flex-direction: column; gap: 18px">
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch">
+        <sc-for list="{{stages}}" as="s" hint-placeholder-count="6">
+          <div style="{{s.style}}"><div style="font-size: 12px; color: #475467">{{s.step}}</div><div style="font-weight: 600">{{s.name}}</div><div style="font-size: 12px; color: #475467">{{s.note}}</div></div>
+        </sc-for>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+        <section style="border: 1px solid #E4E7EC; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+          <div style="font-weight: 600">当前阶段：{{stageName}}</div>
+          <div style="font-size: 13px; color: #344054; line-height: 1.6">{{stageDesc}}</div>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font-size: 13px">
+            <div style="background: #F9FAFB; border-radius: 8px; padding: 10px"><div style="font-size: 12px; color: #475467">字段修改率</div><b>18%</b> <span style="color: #067647">↓ 4pt</span></div>
+            <div style="background: #F9FAFB; border-radius: 8px; padding: 10px"><div style="font-size: 12px; color: #475467">错误 / hook 拦截</div><b>0 / 1</b></div>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap">
+            <sc-if value="{{canPromote}}" hint-placeholder-val="{{ true }}"><button onClick="{{promote}}" style="padding: 9px 14px; border: 0; background: #2F54EB; color: #fff; border-radius: 8px; font-size: 13px; font-weight: 600">推进到下一阶段</button></sc-if>
+            <button onClick="{{rollback}}" style="padding: 9px 14px; border: 1px solid #FDA29B; background: #fff; color: #B42318; border-radius: 8px; font-size: 13px">回滚到 v0.1.0</button>
+          </div>
+        </section>
+        <section style="border: 1px solid #E4E7EC; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+          <div style="font-weight: 600">版本记录</div>
+          <div style="display: flex; justify-content: space-between; gap: 8px"><span><b>v0.2.0-rc.1</b> · 预填口径优化，修复 2 个 eval</span><span style="color: #475467">{{stageName}}</span></div>
+          <div style="display: flex; justify-content: space-between; gap: 8px"><span><b>v0.1.0</b> · 首个版本</span><span style="color: #475467">线上 · 18 人</span></div>
+          <div style="border-top: 1px solid #F2F4F7; padding-top: 8px; color: #475467; line-height: 1.6">每个会话和每次工作流运行都记录使用的插件版本；回滚只影响新会话。</div>
+          <div style="font-weight: 600; margin-top: 6px">审核</div>
+          <div>合规：Grace Ho 已通过 · 数据安全：Leo Zhang 已通过</div>
+        </section>
+      </div>
+    </div>
+  </sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'overview', fixture: 'birthday-repeat-12m', ran: false, stage: 3 }; }
+  renderVals() {
+    const st = this.state;
+    const on = 'padding: 10px 14px; border: 0; background: transparent; font-size: 14px; font-weight: 600; color: #101828; border-bottom: 2px solid #2F54EB; margin-bottom: -1px';
+    const off = 'padding: 10px 14px; border: 0; background: transparent; font-size: 14px; color: #475467; border-bottom: 2px solid transparent; margin-bottom: -1px';
+    const tabDef = [['overview', '概览'], ['play', '测试 Playground'], ['evals', 'Evals'], ['release', '发布']];
+    const fx = {
+      'birthday-basic': { note: '三项通过 → 预计直发', elig: 'all_passed', reply: '已按生日礼物口径预填 6 个字段……预计可直发，以提交后系统判定为准。', assert: '4/4' },
+      'birthday-repeat-12m': { note: '12 个月内收过同类 → ITSM', elig: '1 项未通过', reply: '已按生日礼物口径预填 6 个字段……提交后会自动发起 ITSM 审批（Country Manager → COE）。', assert: '4/4' },
+      'churn-custom-source': { note: 'Source = Custom → ITSM', elig: '2 项未通过', reply: '已按挽留礼物口径预填 5 个字段……提交后会自动发起 ITSM 审批。', assert: '4/4' },
+      'open-request-pending': { note: '已有审批中的申请', elig: '未调用', reply: '这个 Task 已有一份审批中的申请，链接：ITSM-4471。', assert: '4/4' }
+    };
+    const stageDef = [
+      ['1', '校验', '规范 + 单测'], ['2', 'Eval 门禁', '8/8'], ['3', '合规审核', '2 人通过'],
+      ['4', 'Shadow', '只对比不展示'], ['5', 'Canary', 'HK 组 10%'], ['6', 'GA', '全部 RM']
+    ];
+    const desc = [
+      '', '', '',
+      'Shadow：新版本在后台跟线上版本一起运行，只记录它的预填结果并与 RM 实际提交对比，不展示给用户。',
+      'Canary：VIP 运营 HK 组 10% 的 RM 使用新版本，指标不劣于线上才能继续推进。',
+      'GA：所有绑定 Task 类型的 RM 使用新版本，旧版本保留 30 天用于回滚。'
+    ];
+    const names = ['', '', '', 'Shadow', 'Canary', 'GA'];
+    const stages = stageDef.map(([n, name, note], i) => {
+      const done = i < st.stage, cur = i === st.stage;
+      const bg = cur ? '#EEF2FF' : done ? '#F6FEF9' : '#F9FAFB';
+      const bd = cur ? '#2F54EB' : done ? '#ABEFC6' : '#E4E7EC';
+      return { step: (done ? '✓ ' : '') + '步骤 ' + n, name, note, sub: '#475467',
+        style: 'flex: 1 1 140px; border: 1px solid ' + bd + '; background: ' + bg + '; border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px' };
+    });
+    return {
+      tabs: tabDef.map(([id, label]) => ({ label, style: st.tab === id ? on : off, pick: () => this.setState({ tab: id }) })),
+      isOverview: st.tab === 'overview', isPlay: st.tab === 'play', isEvals: st.tab === 'evals', isRelease: st.tab === 'release',
+      fixtures: Object.keys(fx).map((id) => ({ id, note: fx[id].note,
+        style: 'text-align: left; padding: 8px 10px; border-radius: 8px; font-size: 13px; color: #101828; border: 1px solid ' + (st.fixture === id ? '#2F54EB' : '#E4E7EC') + '; background: ' + (st.fixture === id ? '#EEF2FF' : '#fff'),
+        pick: () => this.setState({ fixture: id, ran: false }) })),
+      fx: { id: st.fixture, ...fx[st.fixture] },
+      ran: st.ran, notRan: !st.ran,
+      run: () => this.setState({ ran: true }),
+      stages, stageName: names[st.stage], stageDesc: desc[st.stage], canPromote: st.stage < 5,
+      promote: () => this.setState({ stage: Math.min(5, st.stage + 1) }),
+      rollback: () => this.setState({ stage: 3 }),
+      goPlay: () => this.setState({ tab: 'play' }),
+      goRelease: () => this.setState({ tab: 'release' })
+    };
+  }
+}
+</script>
+</body>
+</html>

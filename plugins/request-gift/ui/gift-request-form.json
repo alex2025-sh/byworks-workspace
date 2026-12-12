@@ -1,0 +1,66 @@
+{
+  "$schema": "https://bywork.internal/schemas/surface.v1.json",
+  "id": "request-gift.form",
+  "type": "form",
+  "title": "Request Gift",
+  "placement": "right-panel",
+  "boundObject": { "type": "GiftRequest", "resolve": "byTaskAndOpenRound" },
+  "fieldsSource": {
+    "$comment": "字段 1:1 来自 VIP OPS 下发的 schema，运行时拉取并缓存 schemaVersion；下方 devFallback 仅用于本地开发和 eval。",
+    "tool": "vipops.get_gift_form_schema",
+    "cacheTtlSeconds": 300,
+    "devFallback": {
+      "schemaVersion": "dev-1",
+      "fields": [
+        { "key": "uid", "label": "VIP UID", "type": "string", "required": true, "readOnly": true },
+        { "key": "gift_type", "label": "Gift Type", "type": "enum", "required": true, "options": ["BIRTHDAY", "ANNIVERSARY", "RETENTION", "HOLIDAY", "CUSTOM"] },
+        { "key": "gift_item", "label": "Gift Item", "type": "enum", "required": true, "optionsSource": "vipops.gift_catalog?gift_type={gift_type}" },
+        { "key": "amount_usd", "label": "Amount (USD)", "type": "number", "required": true, "min": 1, "max": 5000 },
+        { "key": "recipient_name", "label": "Recipient Name", "type": "string", "required": true, "maxLen": 100 },
+        { "key": "delivery_contact", "label": "Delivery Contact", "type": "string", "required": true, "maxLen": 200, "sensitive": true },
+        { "key": "reason", "label": "Reason", "type": "text", "required": true, "maxLen": 500 },
+        { "key": "expected_date", "label": "Expected Date", "type": "date", "required": false }
+      ]
+    }
+  },
+  "layout": [
+    { "section": "AI 预填说明", "component": "provenance-summary" },
+    { "section": "申请信息", "component": "field-group", "fields": "*" },
+    { "section": "资格预览", "component": "eligibility-preview", "source": "request_gift.preview_eligibility", "note": "仅供参考，以提交后系统判定为准" }
+  ],
+  "fieldDecorations": {
+    "provenanceBadge": { "system": "系统", "ai": "AI 建议", "rm": "已修改" },
+    "showEvidenceOnHover": true,
+    "highlightUnreviewedAiFields": true
+  },
+  "actions": [
+    { "id": "save-draft", "label": "保存草稿", "kind": "secondary" },
+    {
+      "id": "submit",
+      "label": "提交申请",
+      "kind": "primary",
+      "humanOnly": true,
+      "confirm": { "when": "unreviewedAiFields > 0", "message": "还有 {n} 个 AI 建议字段未核对，确认提交？" },
+      "command": "GiftRequest.Submit"
+    },
+    {
+      "id": "resubmit",
+      "label": "修改后重新提交",
+      "kind": "primary",
+      "humanOnly": true,
+      "visibleWhen": "state == 'RETURNED' || state == 'ITSM_CREATE_FAILED'",
+      "command": "GiftRequest.Resubmit"
+    }
+  ],
+  "statusBanner": {
+    "PENDING_APPROVAL": { "tone": "info", "text": "已提交 ITSM 审批（Country Manager → COE）", "link": { "label": "View ITSM ticket", "href": "{itsm_ticket_url}" } },
+    "RETURNED": { "tone": "warning", "text": "审批打回：{failure_reason}，请修改后重新提交" },
+    "REJECTED": { "tone": "danger", "text": "申请被拒绝：{failure_reason}" },
+    "DISPATCHING": { "tone": "info", "text": "已触发 VIP OPS 下发" },
+    "DISPATCH_PENDING": { "tone": "info", "text": "下发处理中（{failure_reason}），系统会自动查询结果" },
+    "DISPATCH_PENDING_TIMEOUT": { "tone": "warning", "text": "下发结果长时间未返回，已通知 VIP OPS 跟进" },
+    "SUCCESS": { "tone": "success", "text": "已下发，回执号 {dispatch_ref}" },
+    "FAILED": { "tone": "danger", "text": "下发失败：{failure_reason}" },
+    "ITSM_CREATE_FAILED": { "tone": "danger", "text": "ITSM 建单失败，可重试提交" }
+  }
+}

@@ -1,0 +1,56 @@
+name: plugins
+
+on:
+  pull_request:
+    paths: ["plugins/**", ".github/workflows/plugins.yml"]
+  push:
+    branches: [main]
+    paths: ["plugins/**"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate JSON / JSONL / YAML
+        run: |
+          pip install pyyaml
+          python - <<'EOF'
+          import json, pathlib, sys, yaml
+          bad = []
+          for p in pathlib.Path("plugins").rglob("*"):
+              try:
+                  if p.suffix == ".json":
+                      json.loads(p.read_text())
+                  elif p.suffix == ".jsonl":
+                      [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
+                  elif p.suffix in (".yaml", ".yml"):
+                      yaml.safe_load(p.read_text())
+              except Exception as e:
+                  bad.append(f"{p}: {e}")
+          for plugin in pathlib.Path("plugins").iterdir():
+              if plugin.is_dir() and not (plugin / "plugin.json").exists():
+                  bad.append(f"{plugin}: missing plugin.json")
+          print("\n".join(bad) or "all plugin files valid")
+          sys.exit(1 if bad else 0)
+          EOF
+
+  go-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        plugin: [request-gift]
+    defaults:
+      run:
+        working-directory: plugins/${{ matrix.plugin }}/server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+      - run: test -z "$(gofmt -l .)"
+      - run: go vet ./...
+      - run: go test ./... -race -cover

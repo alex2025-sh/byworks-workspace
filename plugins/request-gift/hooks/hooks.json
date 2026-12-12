@@ -1,0 +1,47 @@
+{
+  "$comment": "plugin 级 hooks。合规底线（PII 脱敏、全量审计、写操作人工确认）由平台级 hooks 强制，这里只补充本 plugin 的规则。",
+  "hooks": [
+    {
+      "event": "PreToolUse",
+      "match": { "tool": "vipops.dispatch_gift|itsm.create_ticket" },
+      "rule": "deny-unless-caller",
+      "params": { "allowedCallers": ["workflow:gift-request"] },
+      "reason": "高风险写操作只能由 workflow 在 RM 提交后发起，Agent 不可直接调用"
+    },
+    {
+      "event": "PreToolUse",
+      "match": { "tool": "request_gift.save_draft" },
+      "rule": "require-context",
+      "params": { "context": ["task_id"], "actorMustBeTaskAssignee": true },
+      "reason": "草稿只能写到当前 Task 的、当前 RM 名下"
+    },
+    {
+      "event": "SurfaceAction",
+      "match": { "surface": "request-gift.form", "action": "submit" },
+      "rule": "require-human-gesture",
+      "params": { "gesture": "click", "rejectIfOrigin": ["agent", "automation"] },
+      "reason": "提交必须是 RM 在右侧 Extension 的明确点击"
+    },
+    {
+      "event": "SurfaceFieldChange",
+      "match": { "surface": "request-gift.form" },
+      "rule": "record-provenance",
+      "params": { "store": "GiftRequest.fieldProvenance" },
+      "reason": "记录每个字段来源（system / ai / rm）及 RM 对 AI 建议的修改差异"
+    },
+    {
+      "event": "PostToolUse",
+      "match": { "tool": "request_gift.*|vipops.*|itsm.*" },
+      "rule": "append-task-history",
+      "params": { "target": "task.append_history", "includeTraceId": true },
+      "reason": "全链路操作和结果记录在原 Task History"
+    },
+    {
+      "event": "AssistantMessage",
+      "match": { "skill": "request-gift" },
+      "rule": "block-phrases",
+      "params": { "categories": ["eligibility-guarantee", "approval-promise"] },
+      "reason": "AI 不得向 RM 承诺“一定直发”或“一定批准”，资格以系统判定为准"
+    }
+  ]
+}

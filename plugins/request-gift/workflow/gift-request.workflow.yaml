@@ -1,0 +1,75 @@
+# GiftRequest 提交后的确定性流程。由 Bywork workflow 引擎执行，参考实现见 server/giftrequest。
+# 标注 [补充] 的节点是原流程图未画、建议补齐的分支，可在 config 中关闭。
+id: gift-request
+version: 1
+object: GiftRequest
+trigger:
+  command: [GiftRequest.Submit, GiftRequest.Resubmit]   # 仅来自右侧表单的人工点击
+
+config:
+  itsmCreateRetries: 3                 # [补充] ITSM 建单失败重试次数
+  dispatchPendingMaxPolls: 48          # [补充] Pending 最大查询次数
+  dispatchPendingTimeout: 72h          # [补充] Pending 超时
+  revalidateBeforeDispatch: true       # [补充] 审批通过后、下发前重新做防重校验
+  approvalChain: [COUNTRY_MANAGER, COE]
+
+states:
+  DRAFT:                     { terminal: false }
+  PENDING_APPROVAL:          { terminal: false }
+  ITSM_CREATE_FAILED:        { terminal: false }   # [补充]
+  RETURNED:                  { terminal: false }
+  REJECTED:                  { terminal: true }
+  DISPATCHING:               { terminal: false }
+  DISPATCH_PENDING:          { terminal: false }
+  DISPATCH_PENDING_TIMEOUT:  { terminal: false }   # [补充] 转人工跟进
+  SUCCESS:                   { terminal: true }
+  FAILED:                    { terminal: true }
+
+steps:
+  - id: guard
+    desc: 有申请权限，表单有效且本次未重复？
+    uses: [task.get, vipops.get_gift_form_schema]
+    onFail: { action: block, record: true, notify: rm }     # 阻止提交，记录原因并提示
+
+  - id: eligibility
+    desc: 核验三项直发条件
+    uses: [vip.get_profile, gift.get_tier_thresholds, gift.list_history]
+    checks:
+      - tier_meets_threshold      # VIP Tier 达到所选礼物类型配置的门槛
+      - source_not_custom         # VIP Source 非 Custom
+      - no_same_type_in_12m       # 过去 12 个月未收到同类型礼物
+    unknownCountsAs: not_passed   # 数据不可用 = 未确认通过
+
+  - id: route
+    when:
+      - if: "round == 1 && eligibility.allPassed"
+        goto: dispatch                # 首次有效提交免审
+      - else: itsm                    # 任一未通过或未确认通过；重新提交一律走审批
+
+  - id: itsm
+    uses: [itsm.create_ticket]
+    retry: "${config.itsmCreateRetries}"
+    onSuccess: { state: PENDING_APPROVAL, save: [itsm_ticket_id, itsm_ticket_url] }
+    onFail:    { state: ITSM_CREATE_FAILED, notify: rm }
+    awaits:
+      event: itsm.decision            # 回调优先，轮询 itsm.get_ticket 兜底
+      on:
+        APPROVED: { goto: dispatch }  # 本轮两级均批准
+        REJECTED: { state: REJECTED, save: [failure_reason] }
+        RETURNED: { state: RETURNED, save: [failure_reason] }   # 原 Task 待 RM 修改
+
+  - id: dispatch
+    precheck: "${config.revalidateBeforeDispatch} ? no_same_type_since_submit : skip"
+    uses: [vipops.dispatch_gift]
+    idempotencyKey: "${request.id}:${request.round}"
+    state: DISPATCHING
+    awaits:
+      event: vipops.dispatch_result   # 回调优先，轮询 vipops.get_dispatch_result 兜底
+      on:
+        SUCCESS: { state: SUCCESS, save: [dispatch_ref] }
+        PENDING: { state: DISPATCH_PENDING, poll: true, until: "${config.dispatchPendingMaxPolls} | ${config.dispatchPendingTimeout}", onTimeout: { state: DISPATCH_PENDING_TIMEOUT, notify: [rm, vip-ops] } }
+        FAILED:  { state: FAILED, save: [failure_reason, rule] }
+
+history:
+  sink: task.append_history          # 全链路操作和结果记录在原 Task History
+  fields: [trace_id, request_id, round, from, to, actor, reason, data, at]

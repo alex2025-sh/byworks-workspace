@@ -1,0 +1,44 @@
+{
+  "$schema": "https://bywork.internal/schemas/plugin.v1.json",
+  "name": "request-gift",
+  "displayName": "Request Gift",
+  "version": "0.1.0",
+  "description": "RM 在 VIP Task 上为客户申请礼物：AI 预填与解释依据，RM 核对提交，系统按三项直发条件决定直发或走 ITSM 审批，再由 VIP OPS 下发。",
+  "owner": {
+    "businessOwner": "VIP OPS",
+    "techOwner": "Bywork Platform",
+    "contact": "#bywork-plugins"
+  },
+  "audience": {
+    "roles": ["RM", "RM_LEAD"],
+    "businessLines": ["VIP"]
+  },
+  "dataClassification": "confidential",
+  "bindings": {
+    "taskTypes": ["VIP_CASE_CREATED", "VIP_ONGOING_REVIEW", "VIP_CHURN_RISK", "VIP_BIRTHDAY"],
+    "businessObject": "Task",
+    "subObject": "GiftRequest"
+  },
+  "components": {
+    "entries": "entries.json",
+    "skills": ["skills/request-gift"],
+    "surfaces": ["ui/gift-request-form.json"],
+    "mcp": "mcp.json",
+    "hooks": "hooks/hooks.json",
+    "workflow": "workflow/gift-request.workflow.yaml",
+    "evals": "evals/cases.jsonl"
+  },
+  "permissions": {
+    "required": ["vip.gift.request"],
+    "submitRequiresHumanAction": true
+  },
+  "rollout": {
+    "stage": "shadow",
+    "stages": ["shadow", "canary", "ga"],
+    "canary": { "rmGroups": [], "percentage": 0 }
+  },
+  "compat": {
+    "bywork": ">=1.0.0",
+    "formSchemaSource": "vip-ops"
+  }
+}

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Bywork 应用市场</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,"PingFang SC","Noto Sans SC",system-ui,sans-serif;color:#101828;background:#fff}
+a{color:#2F54EB;text-decoration:none}a:hover{color:#1D39C4}
+button{font-family:inherit;cursor:pointer}
+*{box-sizing:border-box}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 1040px; width: 100%; background: #FFFFFF; font-size: 14px">
+
+<nav aria-label="主导航" style="flex: 1 1 220px; max-width: 240px; background: #F6F7F9; border-right: 1px solid #E4E7EC; display: flex; flex-direction: column; padding: 14px 12px; gap: 14px">
+  <div style="display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; padding: 2px 6px"><span style="width: 26px; height: 26px; border-radius: 7px; background: #101828; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 13px">B</span>Bywork</div>
+  <a href="Main.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 8px; color: #344054"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>返回工作台</a>
+  <div style="display: flex; flex-direction: column; gap: 2px">
+    <div style="padding: 8px; border-radius: 8px; background: #E8EDFF; color: #1D39C4; font-weight: 600">应用市场</div>
+    <a href="#" style="padding: 8px; border-radius: 8px; color: #101828">我的插件</a>
+    <a href="#" style="padding: 8px; border-radius: 8px; color: #101828">我的申请 <span style="font-size: 12px; color: #475467">1</span></a>
+    <a href="#" style="padding: 8px; border-radius: 8px; color: #101828">工作空间默认（管理员）</a>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 2px">
+    <div style="font-size: 12px; color: #475467; font-weight: 600; padding: 4px 8px">按业务线</div>
+    <a href="#" style="padding: 6px 8px; color: #101828">VIP 运营</a>
+    <a href="#" style="padding: 6px 8px; color: #101828">客服 CS</a>
+    <a href="#" style="padding: 6px 8px; color: #101828">法币风控 / 合规</a>
+    <a href="#" style="padding: 6px 8px; color: #101828">财务</a>
+    <a href="#" style="padding: 6px 8px; color: #101828">研发 / 测试</a>
+  </div>
+  <div style="margin-top: auto; border: 1px solid #E4E7EC; background: #fff; border-radius: 10px; padding: 12px; font-size: 12px; color: #475467; line-height: 1.6">想做一个自己团队的插件？<a href="DevConsole.dc.html" style="display: block; font-weight: 600; margin-top: 4px">打开开发者控制台 →</a></div>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+  <header style="padding: 24px 32px 0; display: flex; flex-direction: column; gap: 16px; border-bottom: 1px solid #E4E7EC">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap">
+      <div><h1 style="margin: 0; font-size: 24px; font-weight: 700">应用市场</h1><p style="margin: 4px 0 0; color: #475467">插件 = 业务 SOP（Skill）+ 数据能力（MCP）+ 表单与流程。安装后可在会话里用 / 或 ＋ 调用。</p></div>
+      <div style="display: flex; align-items: center; gap: 8px; border: 1px solid #D0D5DD; border-radius: 10px; padding: 8px 12px; width: 320px; max-width: 100%"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#475467" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><label for="mq" style="position: absolute; left: -9999px">搜索插件</label><input id="mq" placeholder="搜索：礼物、日报、OCR…" style="border: 0; outline: none; font: inherit; flex: 1"></div>
+    </div>
+    <div role="tablist" style="display: flex; gap: 4px">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+        <button role="tab" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+      </sc-for>
+    </div>
+  </header>
+
+  <div style="padding: 20px 32px 32px; display: flex; flex-direction: column; gap: 16px">
+    <sc-if value="{{isRecommended}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; align-items: center; gap: 10px; background: #F5F8FF; border: 1px solid #D1E0FF; border-radius: 10px; padding: 10px 14px; font-size: 13px; color: #1D39C4">按你的角色（RM · VIP 运营）和最近处理的 Task 推荐。你所在工作空间的默认插件已自动启用。</div>
+    </sc-if>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px">
+      <sc-for list="{{plugins}}" as="p" hint-placeholder-count="6">
+        <div style="{{p.cardStyle}}">
+          <button onClick="{{p.select}}" aria-label="查看 {{p.name}} 详情" style="all: unset; cursor: pointer; display: flex; flex-direction: column; gap: 8px">
+            <span style="display: flex; align-items: center; gap: 10px"><span style="{{p.iconStyle}}">{{p.icon}}</span><span style="display: flex; flex-direction: column"><span style="font-weight: 600">{{p.name}}</span><span style="font-size: 12px; color: #475467">{{p.owner}}</span></span></span>
+            <span style="font-size: 13px; color: #344054; line-height: 1.5; min-height: 40px">{{p.desc}}</span>
+            <span style="display: flex; gap: 6px; flex-wrap: wrap; font-size: 11px"><span style="{{p.stageStyle}}">{{p.stage}}</span><span style="{{p.permStyle}}">{{p.perm}}</span><span style="padding: 2px 8px; border-radius: 10px; background: #F2F4F7; color: #344054">{{p.users}}</span></span>
+          </button>
+          <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #F2F4F7; padding-top: 10px; font-size: 12px; color: #475467"><span>{{p.scopeText}}</span><button onClick="{{p.act}}" style="{{p.btnStyle}}">{{p.btn}}</button></div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</main>
+
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{ true }}">
+<aside aria-label="插件详情" style="flex: 1 1 380px; max-width: 440px; border-left: 1px solid #E4E7EC; display: flex; flex-direction: column; background: #fff">
+  <div style="padding: 20px; display: flex; flex-direction: column; gap: 16px; flex: 1; overflow: auto">
+    <div style="display: flex; justify-content: space-between; align-items: flex-start">
+      <div style="display: flex; gap: 12px; align-items: center"><span style="{{sel.iconStyleLg}}">{{sel.icon}}</span><div><div style="font-weight: 700; font-size: 18px">{{sel.name}}</div><div style="font-size: 13px; color: #475467">{{sel.owner}} · v{{sel.version}} · {{sel.stage}}</div></div></div>
+      <button onClick="{{closeSel}}" aria-label="关闭详情" style="border: 0; background: transparent; font-size: 20px; color: #475467; line-height: 1">×</button>
+    </div>
+    <p style="margin: 0; line-height: 1.6; color: #344054">{{sel.long}}</p>
+
+    <section style="display: flex; flex-direction: column; gap: 8px">
+      <div style="font-weight: 600; font-size: 13px">包含</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px">
+        <sc-for list="{{sel.parts}}" as="c" hint-placeholder-count="4"><span style="padding: 4px 10px; border-radius: 8px; background: #F2F4F7; color: #344054">{{c}}</span></sc-for>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 8px">
+      <div style="font-weight: 600; font-size: 13px">会访问的数据与操作</div>
+      <sc-for list="{{sel.perms}}" as="x" hint-placeholder-count="3">
+        <div style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px"><span style="{{x.dot}}"></span><div style="flex: 1">{{x.text}}<div style="font-size: 12px; color: #475467">{{x.note}}</div></div></div>
+      </sc-for>
+    </section>
+
+    <sc-if value="{{sel.needsApproval}}" hint-placeholder-val="{{ false }}">
+      <section style="border: 1px solid #FEDF89; background: #FFFAEB; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+        <div style="font-weight: 600; color: #93370D">需要审批后使用</div>
+        <div style="color: #93370D">涉及客户资产数据（机密级）。审批人：VIP 运营负责人 → 数据安全。</div>
+        <label for="why" style="font-size: 12px; font-weight: 600; color: #344054">使用理由</label>
+        <textarea id="why" rows="2" placeholder="例如：负责 30 位高净值客户，需要每周查看流失信号" style="border: 1px solid #FEC84B; border-radius: 8px; padding: 8px; font: inherit; resize: vertical; background: #fff"></textarea>
+      </section>
+    </sc-if>
+
+    <sc-if value="{{sel.canInstall}}" hint-placeholder-val="{{ true }}">
+      <fieldset style="border: 1px solid #E4E7EC; border-radius: 10px; padding: 12px; margin: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+        <legend style="font-weight: 600; padding: 0 4px">启用范围</legend>
+        <sc-for list="{{scopes}}" as="s" hint-placeholder-count="3">
+          <label style="display: flex; gap: 8px; align-items: flex-start; cursor: pointer"><input type="radio" name="scope" checked="{{s.checked}}" onChange="{{s.pick}}" disabled="{{s.disabled}}" style="margin-top: 3px"><span><span style="font-weight: 500">{{s.label}}</span><span style="display: block; font-size: 12px; color: #475467">{{s.note}}</span></span></label>
+        </sc-for>
+      </fieldset>
+    </sc-if>
+
+    <section style="display: flex; flex-direction: column; gap: 6px; font-size: 13px">
+      <div style="font-weight: 600">更新记录</div>
+      <div style="color: #344054">{{sel.changelog}}</div>
+    </section>
+  </div>
+  <div style="border-top: 1px solid #E4E7EC; padding: 14px 20px; display: flex; gap: 8px; justify-content: flex-end; align-items: center">
+    <span style="margin-right: auto; font-size: 12px; color: #475467">{{sel.footerNote}}</span>
+    <button onClick="{{sel.act}}" style="{{sel.btnStyleLg}}">{{sel.btnLg}}</button>
+  </div>
+</aside>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1040}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      tab: 'rec', sel: 'birthday-card', scope: 'me',
+      status: { 'request-gift': 'task', 'vip-daily': 'workspace', 'case-summary': 'me', 'birthday-card': 'none', 'churn': 'approval', 'cs-email': 'role', 'kyc-ocr': 'role', 'prod-debug': 'role' }
+    };
+  }
+  catalog() {
+    return [
+      { id: 'request-gift', icon: 'G', color: ['#FDF2FA', '#C11574'], name: 'Request Gift', owner: 'VIP OPS', version: '0.1.0', stage: 'Canary', rec: true,
+        desc: '在 VIP Task 上预填礼物申请，按规则直发或走 ITSM 审批。', long: '预填礼物申请并解释依据；资格判定、审批路由和下发由系统完成，提交必须由 RM 点击。',
+        perm: '读 + 受控写', parts: ['Skill · request-gift', '命令 /request-gift', '右侧表单', '工作流 gift-request', '6 个 hooks'],
+        perms: [{ lv: 'r', text: '读取 VIP 资料与礼物记录', note: 'vip-profile、gift-history' }, { lv: 'w', text: '提交礼物申请、创建 ITSM 单', note: '只能由你在表单点击后，经工作流执行' }],
+        changelog: 'v0.1.0 · 首个版本，Canary 中（VIP 运营 HK 组）' },
+      { id: 'vip-daily', icon: 'R', color: ['#ECFDF3', '#067647'], name: 'VIP 日报', owner: 'VIP 运营', version: '1.4.2', stage: 'GA', rec: true,
+        desc: '每天汇总你名下 VIP 的资产变动、Case 和待跟进事项。', long: '按 RM 维度汇总名下客户的当日动态，生成可编辑的日报产出物。',
+        perm: '只读', parts: ['Skill · daily-brief', '命令 /daily', '定时任务 08:30'],
+        perms: [{ lv: 'r', text: '读取名下客户的资产区间与 Case', note: '按你的客户范围过滤' }],
+        changelog: 'v1.4.2 · 修复多币种汇总' },
+      { id: 'case-summary', icon: 'C', color: ['#EFF8FF', '#175CD3'], name: 'Case 摘要', owner: 'CS 平台', version: '2.0.1', stage: 'GA', rec: true,
+        desc: '一键总结 Case 时间线、关键沟通和下一步建议。', long: '读取 Case 与工单记录，输出摘要和下一步建议。',
+        perm: '只读', parts: ['Skill · case-summary', '命令 /case'],
+        perms: [{ lv: 'r', text: '读取 Case、工单备注', note: 'case-mcp' }], changelog: 'v2.0.1 · 支持多语言摘要' },
+      { id: 'birthday-card', icon: '卡', color: ['#FEF6EE', '#B93815'], name: '生日祝福卡片', owner: 'VIP OPS', version: '1.1.0', stage: 'GA', rec: true,
+        desc: '按客户偏好生成合规的祝福卡片和多语言文案。', long: '根据客户语言偏好和等级生成祝福卡片与文案，文案经合规词库检查，可插入 IM 回复框。',
+        perm: '只读', parts: ['Skill · birthday-card', '命令 /card', '产出物：卡片'],
+        perms: [{ lv: 'r', text: '读取客户姓名、语言偏好、等级', note: 'vip-profile（字段已限定）' }], changelog: 'v1.1.0 · 新增日文与泰文' },
+      { id: 'churn', icon: '流', color: ['#F4F3FF', '#5925DC'], name: '流失洞察', owner: '数据团队', version: '0.9.0', stage: 'Beta', rec: true,
+        desc: '识别资产流出、活跃下降等流失信号，给出挽留建议。', long: '基于资产与行为数据识别流失信号，生成挽留建议；建议需 RM 确认后执行。',
+        perm: '机密数据 · 需审批', parts: ['Skill · churn-insight', '命令 /churn', '数据看板'],
+        perms: [{ lv: 'c', text: '读取客户资产明细与出入金', note: '机密级，按你的客户范围过滤' }, { lv: 'r', text: '读取活跃度指标', note: 'bydata' }],
+        changelog: 'v0.9.0 · Beta，开放给 VIP 运营' },
+      { id: 'cs-email', icon: '邮', color: ['#F2F4F7', '#344054'], name: 'CS 邮件回复', owner: 'CS 平台', version: '3.2.0', stage: 'GA', rec: false,
+        desc: '根据工单上下文起草客服邮件回复。', long: '为客服起草邮件回复。', perm: '读 + 草稿', parts: ['Skill · cs-reply'],
+        perms: [{ lv: 'r', text: '读取工单与用户邮件', note: '' }], changelog: 'v3.2.0' },
+      { id: 'kyc-ocr', icon: '证', color: ['#F2F4F7', '#344054'], name: '证件 OCR 预审', owner: '合规', version: '1.0.3', stage: 'GA', rec: false,
+        desc: '识别用户上传证件并给出预审意见。', long: '证件 OCR 与预审。', perm: '机密数据', parts: ['Skill · kyc-precheck'],
+        perms: [{ lv: 'c', text: '读取用户证件影像', note: '' }], changelog: 'v1.0.3' },
+      { id: 'prod-debug', icon: '研', color: ['#F2F4F7', '#344054'], name: '线上问题排查', owner: 'ByDevs', version: '0.6.0', stage: 'Beta', rec: false,
+        desc: '查日志、链路和变更记录，定位线上问题。', long: '研发排查线上问题。', perm: '读', parts: ['Skill · incident-triage'],
+        perms: [{ lv: 'r', text: '读取日志与链路', note: '' }], changelog: 'v0.6.0' }
+    ];
+  }
+  view(p, status) {
+    const pill = (bg, fg) => 'padding: 2px 8px; border-radius: 10px; background: ' + bg + '; color: ' + fg;
+    const stageStyle = p.stage === 'GA' ? pill('#ECFDF3', '#067647') : p.stage === 'Canary' ? pill('#EFF8FF', '#175CD3') : pill('#FFFAEB', '#93370D');
+    const permStyle = p.perm.indexOf('机密') >= 0 ? pill('#FEF3F2', '#B42318') : pill('#F2F4F7', '#344054');
+    const map = {
+      task: ['随 Task 类型启用', '已启用', 'ghost'], workspace: ['工作空间默认', '已启用', 'ghost'], me: ['我的所有会话', '已安装', 'ghost'],
+      none: ['未安装', '安装', 'primary'], approval: ['需审批', '申请使用', 'warn'], requested: ['审批中 · 预计 1 个工作日', '已申请', 'ghost'],
+      role: ['不适用于你的角色', '查看', 'ghost'], session: ['仅本会话', '已添加', 'ghost']
+    };
+    const m = map[status];
+    const btn = {
+      primary: 'padding: 6px 14px; border: 0; background: #2F54EB; color: #fff; border-radius: 8px; font-size: 13px; font-weight: 600',
+      warn: 'padding: 6px 14px; border: 1px solid #FEC84B; background: #FFFAEB; color: #93370D; border-radius: 8px; font-size: 13px; font-weight: 600',
+      ghost: 'padding: 6px 14px; border: 1px solid #E4E7EC; background: #F9FAFB; color: #475467; border-radius: 8px; font-size: 13px'
+    };
+    const lg = {
+      primary: 'padding: 10px 18px; border: 0; background: #2F54EB; color: #fff; border-radius: 8px; font-size: 14px; font-weight: 600',
+      warn: 'padding: 10px 18px; border: 0; background: #DC6803; color: #fff; border-radius: 8px; font-size: 14px; font-weight: 600',
+      ghost: 'padding: 10px 18px; border: 1px solid #D0D5DD; background: #fff; color: #344054; border-radius: 8px; font-size: 14px'
+    };
+    const lgLabel = { none: '安装', approval: '提交申请', requested: '审批中', task: '已随 Task 启用', workspace: '已启用（工作空间）', me: '卸载', role: '不可安装', session: '改为我的所有会话' };
+    const footer = { none: '安装后在会话中输入 /' + (p.parts.find((x) => x.indexOf('命令') === 0) || '').replace('命令 /', '') + ' 使用', approval: '审批通过后自动安装并通知你', requested: '已提交，可在“我的申请”查看', task: '由 VIP OPS 绑定到 Task 类型', workspace: '管理员设为默认，个人可在会话中关闭', me: '', role: '如需使用请联系插件 owner', session: '' };
+    const dot = (lv) => 'flex: none; width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: ' + (lv === 'c' ? '#D92D20' : lv === 'w' ? '#DC6803' : '#12B76A');
+    return {
+      ...p, scopeText: m[0], btn: m[1], btnStyle: btn[m[2]], btnLg: lgLabel[status], btnStyleLg: lg[m[2]], footerNote: footer[status],
+      stageStyle, permStyle, users: { 'request-gift': '18 人在用', 'vip-daily': '312 人在用', 'case-summary': '540 人在用', 'birthday-card': '24 人在用', churn: '41 人在用', 'cs-email': '205 人在用', 'kyc-ocr': '66 人在用', 'prod-debug': '130 人在用' }[p.id],
+      iconStyle: 'width: 38px; height: 38px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; background: ' + p.color[0] + '; color: ' + p.color[1],
+      iconStyleLg: 'width: 48px; height: 48px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 18px; background: ' + p.color[0] + '; color: ' + p.color[1],
+      cardStyle: 'border: 1px solid ' + (this.state.sel === p.id ? '#2F54EB' : '#E4E7EC') + '; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; background: #fff; box-shadow: ' + (this.state.sel === p.id ? '0 0 0 3px #E0EAFF' : 'none'),
+      perms: p.perms.map((x) => ({ ...x, dot: dot(x.lv) })),
+      needsApproval: status === 'approval', canInstall: status === 'none' || status === 'session' || status === 'me',
+      select: () => this.setState({ sel: p.id }),
+      act: () => this.act(p.id, status)
+    };
+  }
+  act(id, status) {
+    const s = { ...this.state.status };
+    if (status === 'none' || status === 'session') s[id] = this.state.scope;
+    else if (status === 'approval') s[id] = 'requested';
+    else if (status === 'me') s[id] = 'none';
+    this.setState({ status: s, sel: id });
+  }
+  renderVals() {
+    const st = this.state;
+    const all = this.catalog().map((p) => this.view(p, st.status[p.id]));
+    const installed = ['task', 'workspace', 'me', 'session'];
+    const list = st.tab === 'rec' ? all.filter((p) => p.rec) : st.tab === 'installed' ? all.filter((p) => installed.includes(st.status[p.id])) : st.tab === 'pending' ? all.filter((p) => ['approval', 'requested'].includes(st.status[p.id])) : all;
+    const tabDef = [['rec', '推荐给你'], ['all', '全部'], ['installed', '已安装'], ['pending', '需审批']];
+    const on = 'padding: 10px 14px; border: 0; background: transparent; font-size: 14px; font-weight: 600; color: #101828; border-bottom: 2px solid #2F54EB; margin-bottom: -1px';
+    const off = 'padding: 10px 14px; border: 0; background: transparent; font-size: 14px; color: #475467; border-bottom: 2px solid transparent; margin-bottom: -1px';
+    const sel = all.find((p) => p.id === st.sel);
+    const scopes = [
+      { id: 'session', label: '仅本会话', note: '只在当前 Task 对话里可用' },
+      { id: 'me', label: '我的所有会话', note: '出现在你的 / 命令和 ＋ 菜单' },
+      { id: 'workspace', label: 'VIP 运营工作空间默认', note: '需要工作空间管理员权限', disabled: true }
+    ].map((s) => ({ ...s, checked: st.scope === s.id, disabled: !!s.disabled, pick: () => this.setState({ scope: s.id }) }));
+    return {
+      tabs: tabDef.map(([id, label]) => ({ label, style: st.tab === id ? on : off, pick: () => this.setState({ tab: id }) })),
+      isRecommended: st.tab === 'rec',
+      plugins: list, hasSel: !!sel, sel: sel || all[0], scopes,
+      closeSel: () => this.setState({ sel: null })
+    };
+  }
+}
+</script>
+</body>
+</html>
