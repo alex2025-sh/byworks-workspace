@@ -1,0 +1,44 @@
+{
+  "$comment": "两个入口指向同一个 action，同一 Task 同一轮只会定位到同一个 GiftRequest 草稿。入口是否显示由信号配置决定（按信号独立配置）。",
+  "action": {
+    "id": "request-gift.open",
+    "label": "Request Gift",
+    "icon": "gift",
+    "opens": {
+      "conversation": "task",
+      "surface": "request-gift.form",
+      "surfacePlacement": "right-panel",
+      "invokeSkill": "request-gift"
+    },
+    "resolveDraft": "byTaskAndOpenRound"
+  },
+  "entries": [
+    {
+      "id": "ai-chat-suggested-action",
+      "placement": "ai-chat.suggested-actions",
+      "action": "request-gift.open",
+      "visibleWhen": { "signalConfig": "aiChatEntry.requestGift", "taskTypes": "$bindings.taskTypes" },
+      "rationaleFrom": "skill"
+    },
+    {
+      "id": "task-list-row-action",
+      "placement": "task-list.row-actions",
+      "action": "request-gift.open",
+      "visibleWhen": { "signalConfig": "taskActionEntry.requestGift", "taskTypes": "$bindings.taskTypes" }
+    },
+    {
+      "id": "task-detail-action",
+      "placement": "task-detail.action-bar",
+      "action": "request-gift.open",
+      "visibleWhen": { "signalConfig": "taskActionEntry.requestGift", "taskTypes": "$bindings.taskTypes" }
+    }
+  ],
+  "commands": [
+    {
+      "name": "/request-gift",
+      "description": "为当前 Task 的 VIP 发起礼物申请",
+      "action": "request-gift.open",
+      "requiresContext": "task"
+    }
+  ]
+}

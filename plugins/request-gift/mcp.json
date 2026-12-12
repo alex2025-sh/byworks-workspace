@@ -1,0 +1,48 @@
+{
+  "$comment": "plugin 不自建数据连接，只声明对平台级原子能力（MCP server）的依赖和可用范围。request-gift 自身的 server 只暴露预填/预览/草稿三个工具，没有提交工具。",
+  "servers": {
+    "request-gift": {
+      "provider": "plugin",
+      "endpoint": "bywork://plugins/request-gift/mcp",
+      "tools": [
+        { "name": "request_gift.get_prefill_context", "access": "read" },
+        { "name": "request_gift.preview_eligibility", "access": "read" },
+        { "name": "request_gift.save_draft", "access": "write", "risk": "low", "humanConfirm": false }
+      ]
+    },
+    "vip-profile": {
+      "provider": "platform",
+      "tools": [{ "name": "vip.get_profile", "access": "read", "fields": ["uid", "tier", "source", "name", "preferred_language", "region"] }]
+    },
+    "gift-history": {
+      "provider": "platform",
+      "tools": [{ "name": "gift.list_history", "access": "read" }]
+    },
+    "gift-eligibility": {
+      "provider": "platform",
+      "tools": [{ "name": "gift.get_tier_thresholds", "access": "read" }]
+    },
+    "vip-ops": {
+      "provider": "platform",
+      "tools": [
+        { "name": "vipops.get_gift_form_schema", "access": "read" },
+        { "name": "vipops.dispatch_gift", "access": "write", "risk": "high", "callableBy": ["workflow"] },
+        { "name": "vipops.get_dispatch_result", "access": "read", "callableBy": ["workflow"] }
+      ]
+    },
+    "itsm": {
+      "provider": "platform",
+      "tools": [
+        { "name": "itsm.create_ticket", "access": "write", "risk": "high", "callableBy": ["workflow"] },
+        { "name": "itsm.get_ticket", "access": "read" }
+      ]
+    },
+    "task": {
+      "provider": "platform",
+      "tools": [
+        { "name": "task.get", "access": "read" },
+        { "name": "task.append_history", "access": "write", "callableBy": ["workflow", "hook"] }
+      ]
+    }
+  }
+}

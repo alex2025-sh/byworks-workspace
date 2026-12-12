@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Bywork 工作台 · 通用模式</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,"PingFang SC","Noto Sans SC",system-ui,sans-serif;color:#101828;background:#fff}
+a{color:#2F54EB;text-decoration:none}a:hover{color:#1D39C4}
+button{font-family:inherit;cursor:pointer}
+*{box-sizing:border-box}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 1040px; width: 100%; background: #FFFFFF; font-size: 14px">
+
+<!-- ========== Left sidebar ========== -->
+<nav aria-label="主导航" style="flex: 1 1 248px; max-width: 272px; background: #F6F7F9; border-right: 1px solid #E4E7EC; display: flex; flex-direction: column; padding: 14px 12px; gap: 14px">
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 2px 6px">
+    <div style="display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px"><span style="width: 26px; height: 26px; border-radius: 7px; background: #101828; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 13px">B</span>Bywork</div>
+    <button aria-label="折叠侧栏" style="border: 0; background: transparent; padding: 6px; border-radius: 6px; color: #475467"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16"></path></svg></button>
+  </div>
+  <div role="group" aria-label="模式" style="display: flex; background: #EAECF0; border-radius: 8px; padding: 3px">
+    <a href="Main.dc.html" style="flex: 1; text-align: center; padding: 6px 0; border-radius: 6px; background: #fff; color: #101828; font-weight: 600; box-shadow: 0 1px 2px rgba(16,24,40,.08)">AI 工作台</a>
+    <a href="IM.dc.html" style="flex: 1; text-align: center; padding: 6px 0; border-radius: 6px; color: #475467">IM 会话 <span style="background: #D92D20; color: #fff; border-radius: 9px; padding: 0 6px; font-size: 11px">3</span></a>
+  </div>
+  <div style="display: flex; gap: 8px">
+    <button style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 9px 10px; border: 1px solid #D0D5DD; background: #fff; border-radius: 8px; font-size: 14px; font-weight: 500; color: #101828"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>新对话</button>
+    <button aria-label="搜索 (⌘K)" style="width: 40px; border: 1px solid #D0D5DD; background: #fff; border-radius: 8px; color: #475467"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg></button>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 2px">
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 8px 8px; border-radius: 8px; background: #E8EDFF; color: #1D39C4; font-weight: 600"><span style="display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.5 5h13L22 12v7H2v-7z"></path></svg>我的待办</span><span style="background: #2F54EB; color: #fff; border-radius: 10px; padding: 1px 7px; font-size: 12px">12</span></div>
+    <div style="display: flex; flex-direction: column; gap: 1px; padding-left: 10px">
+      <a href="#" style="display: flex; flex-direction: column; padding: 7px 10px; border-radius: 6px; background: #fff; border: 1px solid #C7D2FE; color: #101828"><span style="font-weight: 600; font-size: 13px">Alice Wong · 生日</span><span style="font-size: 12px; color: #475467">VIP_BIRTHDAY · 礼物草稿中</span></a>
+      <a href="#" style="display: flex; flex-direction: column; padding: 7px 10px; border-radius: 6px; color: #101828"><span style="font-weight: 500; font-size: 13px">Case #8812 · Created Alert</span><span style="font-size: 12px; color: #475467">待处理 · 2h</span></a>
+      <a href="#" style="display: flex; flex-direction: column; padding: 7px 10px; border-radius: 6px; color: #101828"><span style="font-weight: 500; font-size: 13px">Bob Li · 流失风险</span><span style="font-size: 12px; color: #475467">AI 已预审 · 待确认</span></a>
+      <a href="#" style="padding: 5px 10px; font-size: 12px">查看全部 12 项</a>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 2px">
+    <div style="font-size: 12px; color: #475467; font-weight: 600; padding: 4px 8px">工作空间</div>
+    <a href="#" style="padding: 6px 8px; border-radius: 6px; color: #101828">VIP 运营</a>
+    <a href="#" style="padding: 6px 8px; border-radius: 6px; color: #101828">CS 邮件</a>
+    <a href="#" style="padding: 6px 8px; border-radius: 6px; color: #101828">法币风控</a>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 2px">
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 4px 8px"><span style="font-size: 12px; color: #475467; font-weight: 600">已固定</span><a href="Marketplace.dc.html" style="font-size: 12px">管理</a></div>
+    <a href="#" style="display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; color: #101828"><span style="width: 20px; height: 20px; border-radius: 5px; background: #ECFDF3; color: #067647; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">R</span>VIP 日报<span style="margin-left: auto; font-size: 11px; color: #475467">/daily</span></a>
+    <a href="#" style="display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; color: #101828"><span style="width: 20px; height: 20px; border-radius: 5px; background: #EFF8FF; color: #175CD3; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">C</span>Case 摘要<span style="margin-left: auto; font-size: 11px; color: #475467">/case</span></a>
+    <a href="Marketplace.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; color: #2F54EB; font-size: 13px; font-weight: 500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><path d="M17.5 14v7M14 17.5h7"></path></svg>应用市场</a>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 2px">
+    <div style="font-size: 12px; color: #475467; font-weight: 600; padding: 4px 8px">最近</div>
+    <a href="#" style="padding: 6px 8px; border-radius: 6px; color: #101828; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">本周 VIP 流失名单分析</a>
+    <a href="#" style="padding: 6px 8px; border-radius: 6px; color: #101828; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Q4 礼品预算使用情况</a>
+    <a href="#" style="padding: 6px 8px; border-radius: 6px; color: #101828">产出物</a>
+  </div>
+
+  <div style="margin-top: auto; border-top: 1px solid #E4E7EC; padding-top: 10px; display: flex; flex-direction: column; gap: 2px">
+    <a href="DevConsole.dc.html" style="display: flex; align-items: center; gap: 8px; padding: 6px 8px; color: #475467"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m8 9-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"></path></svg>开发者控制台</a>
+    <a href="#" style="display: flex; align-items: center; gap: 8px; padding: 6px 8px; color: #475467"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"></path></svg>管理 · Workflow / Task Type / 审计</a>
+    <div style="display: flex; align-items: center; gap: 10px; padding: 8px">
+      <span style="width: 30px; height: 30px; border-radius: 50%; background: #2F54EB; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px">AC</span>
+      <span style="display: flex; flex-direction: column"><span style="font-weight: 600; font-size: 13px">Amy Chen</span><span style="font-size: 12px; color: #475467">RM · HK</span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== Center: AI conversation bound to task ========== -->
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+  <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 24px; border-bottom: 1px solid #E4E7EC">
+    <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+      <div style="font-size: 12px; color: #475467">我的待办 / VIP 运营</div>
+      <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-weight: 600; font-size: 16px">Alice Wong 生日关怀</span><span style="font-size: 12px; padding: 2px 8px; border-radius: 10px; background: #EFF8FF; color: #175CD3; font-weight: 500">OPEN</span><span style="font-size: 12px; color: #475467">Task #T-20931 · VIP_BIRTHDAY</span></div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; position: relative">
+      <button onClick="{{toggleSession}}" aria-expanded="{{sessionOpen}}" style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #344054; padding: 6px 10px; border: 1px solid #D0D5DD; background: #fff; border-radius: 16px"><span style="display: flex"><span style="width: 18px; height: 18px; border-radius: 5px; background: #FDF2FA; color: #C11574; font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid #fff">G</span><span style="width: 18px; height: 18px; border-radius: 5px; background: #ECFDF3; color: #067647; font-size: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-left: -5px; border: 1.5px solid #fff">R</span></span>本会话插件 {{enabledCount}}</button>
+      <button style="padding: 7px 12px; border: 1px solid #D0D5DD; background: #fff; border-radius: 8px; font-size: 13px; color: #344054">分享</button>
+      <sc-if value="{{sessionOpen}}" hint-placeholder-val="{{ false }}">
+        <div role="dialog" aria-label="本会话插件" style="position: absolute; right: 0; top: 42px; z-index: 20; width: 340px; background: #fff; border: 1px solid #E4E7EC; border-radius: 12px; box-shadow: 0 12px 32px rgba(16,24,40,.14); padding: 12px; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 600">本会话插件</span><button onClick="{{toggleSession}}" aria-label="关闭" style="border: 0; background: transparent; color: #475467; font-size: 18px; line-height: 1">×</button></div>
+          <div style="font-size: 12px; color: #475467">AI 只会在已启用的插件里选工具；关掉的插件在这个会话里不可用。</div>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 8px; background: #F9FAFB"><span style="width: 28px; height: 28px; border-radius: 7px; background: #FDF2FA; color: #C11574; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">G</span><div style="flex: 1"><div style="font-weight: 600; font-size: 13px">Request Gift</div><div style="font-size: 12px; color: #475467">随 Task 类型自动启用</div></div><span style="font-size: 12px; color: #475467">已锁定</span></div>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 8px"><span style="width: 28px; height: 28px; border-radius: 7px; background: #ECFDF3; color: #067647; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">R</span><div style="flex: 1"><div style="font-weight: 600; font-size: 13px">VIP 日报</div><div style="font-size: 12px; color: #475467">工作空间默认</div></div><button onClick="{{toggleDaily}}" role="switch" aria-checked="{{daily}}" aria-label="VIP 日报" style="{{dailySwitch}}"><span style="{{dailyKnob}}"></span></button></div>
+          <div style="display: flex; align-items: center; gap: 10px; padding: 8px"><span style="width: 28px; height: 28px; border-radius: 7px; background: #EFF8FF; color: #175CD3; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">C</span><div style="flex: 1"><div style="font-weight: 600; font-size: 13px">Case 摘要</div><div style="font-size: 12px; color: #475467">已安装 · 个人</div></div><button onClick="{{toggleCase}}" role="switch" aria-checked="{{caseOn}}" aria-label="Case 摘要" style="{{caseSwitch}}"><span style="{{caseKnob}}"></span></button></div>
+          <a href="Marketplace.dc.html" style="display: block; text-align: center; padding: 8px; border: 1px dashed #C7D2FE; border-radius: 8px; font-size: 13px; font-weight: 500">＋ 从应用市场添加</a>
+        </div>
+      </sc-if>
+    </div>
+  </header>
+
+  <div style="flex: 1; overflow: auto; padding: 24px; display: flex; flex-direction: column; gap: 18px; max-width: 820px; width: 100%; margin: 0 auto">
+    <section aria-label="Task 上下文" style="border: 1px solid #E4E7EC; border-radius: 12px; padding: 14px 16px; background: #FCFCFD; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 13px">
+      <div><span style="color: #475467">触发信号</span><div style="font-weight: 600">生日在 14 天内（3 月 18 日）</div></div>
+      <div><span style="color: #475467">VIP</span><div style="font-weight: 600">Alice Wong · VIP 5 · Organic</div></div>
+      <div><span style="color: #475467">负责 RM</span><div style="font-weight: 600">Amy Chen</div></div>
+      <div><span style="color: #475467">创建</span><div style="font-weight: 600">今天 09:00</div></div>
+    </section>
+
+    <div style="align-self: flex-end; max-width: 80%; background: #F2F4F7; border-radius: 14px; padding: 10px 14px">帮这个客户申请一份生日礼物</div>
+
+    <div style="display: flex; gap: 12px">
+      <span aria-hidden="true" style="flex: none; width: 28px; height: 28px; border-radius: 8px; background: #F4F3FF; color: #5925DC; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">AI</span>
+      <div style="display: flex; flex-direction: column; gap: 10px; min-width: 0; flex: 1">
+        <details style="border: 1px solid #E4E7EC; border-radius: 10px; padding: 8px 12px; font-size: 13px; color: #475467">
+          <summary style="cursor: pointer">使用了 Request Gift 技能 · 3 次工具调用</summary>
+          <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 8px; font-family: ui-monospace, Menlo, monospace; font-size: 12px">
+            <span>✓ request_gift.get_prefill_context(task=T-20931)</span>
+            <span>✓ request_gift.save_draft(6 fields)</span>
+            <span>✓ request_gift.preview_eligibility(BIRTHDAY)</span>
+          </div>
+        </details>
+        <div style="line-height: 1.65">
+          <p style="margin: 0 0 8px">已按<b>生日礼物</b>口径预填 6 个字段，右侧标记“AI 建议”的是推断值。</p>
+          <p style="margin: 0 0 4px; font-weight: 600">请重点核对：</p>
+          <ul style="margin: 0 0 8px; padding-left: 20px">
+            <li><b>Gift Item</b>：选了 Wine Set，客户去年收到的是 Tea Set</li>
+            <li><b>Delivery Contact</b>：敏感字段，需要你填写</li>
+            <li><b>Expected Date</b>：按生日提前 3 个工作日</li>
+          </ul>
+          <p style="margin: 0 0 4px; font-weight: 600">资格预览（仅供参考）：</p>
+          <ul style="margin: 0 0 8px; padding-left: 20px">
+            <li>通过：VIP Tier 达到门槛（VIP 5 ≥ VIP 4）</li>
+            <li>通过：VIP Source 非 Custom</li>
+            <li style="color: #B54708">未通过：过去 12 个月收到过同类型礼物（2026-03-15）</li>
+          </ul>
+          <p style="margin: 0">因此提交后会自动发起 ITSM 审批（Country Manager → COE）。确认无误后，在右侧点击<b>提交申请</b>。</p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <button onClick="{{showGift}}" style="padding: 6px 12px; border: 1px solid #C7D2FE; background: #EEF2FF; color: #1D39C4; border-radius: 16px; font-size: 13px">打开申请表单</button>
+          <button style="padding: 6px 12px; border: 1px solid #D0D5DD; background: #fff; color: #344054; border-radius: 16px; font-size: 13px">起草生日祝福消息</button>
+          <button onClick="{{showVip}}" style="padding: 6px 12px; border: 1px solid #D0D5DD; background: #fff; color: #344054; border-radius: 16px; font-size: 13px">查看客户 360</button>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; border: 1px dashed #D0D5DD; border-radius: 10px; padding: 10px 12px; font-size: 13px">
+          <span style="width: 28px; height: 28px; flex: none; border-radius: 7px; background: #FEF6EE; color: #B93815; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">卡</span>
+          <div style="flex: 1; min-width: 0"><div><b>生日祝福卡片</b> 也许有用：按客户偏好生成合规的祝福卡片和多语言文案</div><div style="font-size: 12px; color: #475467">未安装 · VIP 运营空间 24 人在用 · 只读权限</div></div>
+          <sc-if value="{{cardNotAdded}}" hint-placeholder-val="{{ true }}"><button onClick="{{addCard}}" style="padding: 6px 12px; border: 1px solid #C7D2FE; background: #EEF2FF; color: #1D39C4; border-radius: 8px; font-size: 13px; white-space: nowrap">添加到本会话</button></sc-if>
+          <sc-if value="{{cardAdded}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #067647; white-space: nowrap">已添加 · 输入 /card 使用</span></sc-if>
+        </div>
+      </div>
+    </div>
+
+    <sc-if value="{{submitted}}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; gap: 12px">
+        <span aria-hidden="true" style="flex: none; width: 28px; height: 28px; border-radius: 8px; background: #F2F4F7; color: #475467; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700">系统</span>
+        <div style="border: 1px solid #FEDF89; background: #FFFAEB; border-radius: 10px; padding: 10px 14px; font-size: 13px; line-height: 1.6">Amy Chen 提交了礼物申请（第 1 轮）。三项直发条件中 1 项未通过，已自动发起 ITSM 审批 ITSM-4471。审批结果会回写到本 Task 并通知你。</div>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="padding: 0 24px 20px; max-width: 868px; width: 100%; margin: 0 auto; position: relative">
+    <sc-if value="{{slashOpen}}" hint-placeholder-val="{{ false }}">
+      <div role="listbox" aria-label="命令" style="position: absolute; left: 24px; right: 24px; bottom: 132px; z-index: 20; background: #fff; border: 1px solid #E4E7EC; border-radius: 12px; box-shadow: 0 12px 32px rgba(16,24,40,.14); padding: 6px; display: flex; flex-direction: column; font-size: 13px">
+        <div style="padding: 6px 10px; font-size: 12px; color: #475467; font-weight: 600">本会话已启用</div>
+        <button onClick="{{pickGift}}" role="option" style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 0; background: #EEF2FF; border-radius: 8px; text-align: left; font-size: 13px; color: #101828"><b style="width: 120px">/request-gift</b><span style="color: #475467">Request Gift · 为当前 VIP 申请礼物</span></button>
+        <button role="option" style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 0; background: transparent; border-radius: 8px; text-align: left; font-size: 13px; color: #101828"><b style="width: 120px">/daily</b><span style="color: #475467">VIP 日报 · 生成今日客户动态</span></button>
+        <button role="option" style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 0; background: transparent; border-radius: 8px; text-align: left; font-size: 13px; color: #101828"><b style="width: 120px">/case</b><span style="color: #475467">Case 摘要 · 总结关联 Case</span></button>
+        <div style="padding: 8px 10px 4px; font-size: 12px; color: #475467; font-weight: 600; border-top: 1px solid #F2F4F7; margin-top: 4px">可安装</div>
+        <a href="Marketplace.dc.html" style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; color: #101828"><b style="width: 120px; color: #475467">/churn</b><span style="color: #475467">流失洞察 · 未安装，去应用市场</span></a>
+      </div>
+    </sc-if>
+    <sc-if value="{{plusOpen}}" hint-placeholder-val="{{ false }}">
+      <div role="menu" aria-label="添加" style="position: absolute; left: 24px; bottom: 132px; z-index: 20; width: 300px; background: #fff; border: 1px solid #E4E7EC; border-radius: 12px; box-shadow: 0 12px 32px rgba(16,24,40,.14); padding: 6px; display: flex; flex-direction: column; font-size: 13px">
+        <button role="menuitem" style="padding: 8px 10px; border: 0; background: transparent; text-align: left; border-radius: 8px; font-size: 13px; color: #101828">上传文件 / 截图</button>
+        <button role="menuitem" style="padding: 8px 10px; border: 0; background: transparent; text-align: left; border-radius: 8px; font-size: 13px; color: #101828">引用 Task / Case / 客户</button>
+        <div style="padding: 8px 10px 4px; font-size: 12px; color: #475467; font-weight: 600; border-top: 1px solid #F2F4F7; margin-top: 4px">插件</div>
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 6px 10px"><span>Request Gift</span><span style="font-size: 12px; color: #475467">随 Task 启用</span></div>
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 6px 10px"><span>VIP 日报</span><button onClick="{{toggleDaily}}" role="switch" aria-checked="{{daily}}" aria-label="VIP 日报" style="{{dailySwitch}}"><span style="{{dailyKnob}}"></span></button></div>
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 6px 10px"><span>Case 摘要</span><button onClick="{{toggleCase}}" role="switch" aria-checked="{{caseOn}}" aria-label="Case 摘要" style="{{caseSwitch}}"><span style="{{caseKnob}}"></span></button></div>
+        <a href="Marketplace.dc.html" style="padding: 8px 10px; border-radius: 8px; font-weight: 500">浏览应用市场 →</a>
+      </div>
+    </sc-if>
+    <div style="border: 1px solid #D0D5DD; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 3px rgba(16,24,40,.06)">
+      <label for="ask" style="position: absolute; left: -9999px">向 AI 提问</label>
+      <textarea id="ask" rows="2" value="{{composer}}" onChange="{{onType}}" placeholder="继续问，或输入 / 调用插件…" style="border: 0; resize: none; font: inherit; outline: none; color: #101828"></textarea>
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap">
+        <div style="display: flex; align-items: center; gap: 6px">
+          <button onClick="{{togglePlus}}" aria-label="添加文件或插件" aria-expanded="{{plusOpen}}" style="border: 1px solid #E4E7EC; background: #fff; border-radius: 8px; padding: 6px; color: #475467"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+          <button onClick="{{openSlash}}" aria-label="插入命令" style="border: 1px solid #E4E7EC; background: #fff; border-radius: 8px; padding: 4px 9px; color: #475467; font-weight: 600">/</button>
+          <span style="font-size: 12px; color: #475467; padding: 4px 8px; border-radius: 6px; background: #F2F4F7">上下文：Task T-20931</span>
+          <span style="font-size: 12px; color: #475467">内部对话，客户不可见</span>
+        </div>
+        <button aria-label="发送" style="border: 0; background: #101828; color: #fff; border-radius: 8px; padding: 7px 10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ========== Right workspace (Surface) ========== -->
+<aside aria-label="工作台" style="flex: 1 1 400px; max-width: 460px; border-left: 1px solid #E4E7EC; display: flex; flex-direction: column; background: #FFFFFF">
+  <div role="tablist" style="display: flex; align-items: center; gap: 4px; padding: 10px 12px 0; border-bottom: 1px solid #E4E7EC">
+    <button role="tab" onClick="{{showGift}}" style="{{giftTab}}">Request Gift</button>
+    <button role="tab" onClick="{{showVip}}" style="{{vipTab}}">客户 360</button>
+    <button role="tab" onClick="{{showHistory}}" style="{{historyTab}}">Task History</button>
+  </div>
+
+  <sc-if value="{{isGift}}" hint-placeholder-val="{{ true }}">
+    <div style="flex: 1; overflow: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+      <sc-if value="{{submitted}}" hint-placeholder-val="{{ false }}">
+        <div style="border: 1px solid #B2CCFF; background: #EFF8FF; color: #175CD3; border-radius: 10px; padding: 10px 12px; font-size: 13px; display: flex; justify-content: space-between; gap: 8px; align-items: center"><span>已提交 ITSM 审批（Country Manager → COE）</span><a href="#" style="font-weight: 600; white-space: nowrap">View ITSM ticket</a></div>
+      </sc-if>
+      <sc-if value="{{draft}}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px"><span style="font-weight: 600">草稿 · 第 1 轮</span><span style="color: #5925DC; background: #F4F3FF; padding: 2px 8px; border-radius: 10px">6 个字段已预填 · 3 个待核对</span></div>
+      </sc-if>
+
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; font-size: 12px"><label for="f-uid" style="font-weight: 600; color: #344054">VIP UID</label><span style="color: #475467; background: #F2F4F7; padding: 0 6px; border-radius: 4px">系统</span></div><input id="f-uid" value="U-1029384" readonly style="padding: 8px 10px; border: 1px solid #E4E7EC; border-radius: 8px; background: #F9FAFB; font: inherit; color: #475467"></div>
+
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+          <div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; font-size: 12px"><label for="f-type" style="font-weight: 600; color: #344054">Gift Type</label><span style="color: #5925DC; background: #F4F3FF; padding: 0 6px; border-radius: 4px">AI 建议</span></div><select id="f-type" style="padding: 8px 10px; border: 1px solid #BDB4FE; border-radius: 8px; font: inherit; background: #fff"><option>BIRTHDAY</option><option>RETENTION</option><option>HOLIDAY</option></select></div>
+          <div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; font-size: 12px"><label for="f-amt" style="font-weight: 600; color: #344054">Amount (USD)</label><span style="color: #5925DC; background: #F4F3FF; padding: 0 6px; border-radius: 4px">AI 建议</span></div><input id="f-amt" value="200" style="padding: 8px 10px; border: 1px solid #BDB4FE; border-radius: 8px; font: inherit"></div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; font-size: 12px"><label for="f-item" style="font-weight: 600; color: #344054">Gift Item</label><span style="color: #5925DC; background: #F4F3FF; padding: 0 6px; border-radius: 4px">AI 建议 · 待核对</span></div><select id="f-item" style="padding: 8px 10px; border: 1px solid #BDB4FE; border-radius: 8px; font: inherit; background: #fff"><option>Wine Set</option><option>Tea Set</option><option>Spa Voucher</option></select><span style="font-size: 12px; color: #475467">依据：去年收到 Tea Set，避免重复</span></div>
+
+        <div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; font-size: 12px"><label for="f-name" style="font-weight: 600; color: #344054">Recipient Name</label><span style="color: #475467; background: #F2F4F7; padding: 0 6px; border-radius: 4px">系统</span></div><input id="f-name" value="Alice Wong" style="padding: 8px 10px; border: 1px solid #D0D5DD; border-radius: 8px; font: inherit"></div>
+
+        <div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; font-size: 12px"><label for="f-contact" style="font-weight: 600; color: #344054">Delivery Contact *</label><span style="color: #B54708; background: #FFFAEB; padding: 0 6px; border-radius: 4px">敏感 · 需填写</span></div><input id="f-contact" placeholder="填写或从 VIP OPS 地址簿选择" style="padding: 8px 10px; border: 1px solid #FEC84B; border-radius: 8px; font: inherit"></div>
+
+        <div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; font-size: 12px"><label for="f-reason" style="font-weight: 600; color: #344054">Reason</label><span style="color: #5925DC; background: #F4F3FF; padding: 0 6px; border-radius: 4px">AI 建议</span></div><textarea id="f-reason" rows="2" style="padding: 8px 10px; border: 1px solid #BDB4FE; border-radius: 8px; font: inherit; resize: vertical">Birthday gift for VIP 5 client. Birthday on Mar 18.</textarea></div>
+
+        <div style="display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between; font-size: 12px"><label for="f-date" style="font-weight: 600; color: #344054">Expected Date</label><span style="color: #5925DC; background: #F4F3FF; padding: 0 6px; border-radius: 4px">AI 建议 · 待核对</span></div><input id="f-date" value="2027-03-13" style="padding: 8px 10px; border: 1px solid #BDB4FE; border-radius: 8px; font: inherit"></div>
+      </div>
+
+      <section aria-label="资格预览" style="border: 1px solid #E4E7EC; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+        <div style="display: flex; justify-content: space-between"><span style="font-weight: 600">资格预览</span><span style="font-size: 12px; color: #475467">以提交后系统判定为准</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 8px"><span>VIP Tier 达到门槛</span><span style="color: #067647; font-weight: 600">通过 · VIP 5 ≥ 4</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 8px"><span>VIP Source 非 Custom</span><span style="color: #067647; font-weight: 600">通过</span></div>
+        <div style="display: flex; justify-content: space-between; gap: 8px"><span>12 个月内未收到同类型</span><span style="color: #B54708; font-weight: 600">未通过 · 2026-03-15</span></div>
+        <div style="background: #FFFAEB; color: #93370D; border-radius: 6px; padding: 6px 8px; font-size: 12px">提交后将自动发起 ITSM 审批：Country Manager → COE</div>
+      </section>
+    </div>
+    <div style="border-top: 1px solid #E4E7EC; padding: 12px 16px; display: flex; gap: 8px; justify-content: flex-end">
+      <button style="padding: 9px 14px; border: 1px solid #D0D5DD; background: #fff; border-radius: 8px; font-size: 14px; color: #344054">保存草稿</button>
+      <sc-if value="{{draft}}" hint-placeholder-val="{{ true }}">
+        <button onClick="{{submit}}" style="padding: 9px 16px; border: 0; background: #2F54EB; color: #fff; border-radius: 8px; font-size: 14px; font-weight: 600">提交申请</button>
+      </sc-if>
+      <sc-if value="{{submitted}}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{reset}}" style="padding: 9px 16px; border: 1px solid #D0D5DD; background: #F9FAFB; color: #344054; border-radius: 8px; font-size: 14px">重置演示</button>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{isVip}}" hint-placeholder-val="{{ false }}">
+    <div style="padding: 16px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; align-items: center; gap: 12px"><span style="width: 44px; height: 44px; border-radius: 50%; background: #FDF2FA; color: #C11574; display: inline-flex; align-items: center; justify-content: center; font-weight: 700">AW</span><div><div style="font-weight: 600; font-size: 16px">Alice Wong</div><div style="font-size: 13px; color: #475467">VIP 5 · Organic · HK · 偏好中文</div></div></div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+        <div style="border: 1px solid #E4E7EC; border-radius: 10px; padding: 10px"><div style="font-size: 12px; color: #475467">资产区间</div><div style="font-weight: 600">[资产区间]</div></div>
+        <div style="border: 1px solid #E4E7EC; border-radius: 10px; padding: 10px"><div style="font-size: 12px; color: #475467">近 30 天净流入</div><div style="font-weight: 600">[金额]</div></div>
+        <div style="border: 1px solid #E4E7EC; border-radius: 10px; padding: 10px"><div style="font-size: 12px; color: #475467">进行中 Case</div><div style="font-weight: 600">0</div></div>
+        <div style="border: 1px solid #E4E7EC; border-radius: 10px; padding: 10px"><div style="font-size: 12px; color: #475467">上次沟通</div><div style="font-weight: 600">3 天前 · WhatsApp</div></div>
+      </div>
+      <div style="border: 1px solid #E4E7EC; border-radius: 10px; padding: 12px; font-size: 13px; line-height: 1.6"><div style="font-weight: 600; margin-bottom: 4px">礼物记录（24 个月）</div><div>2026-03-15 · BIRTHDAY · Tea Set</div><div>2025-12-20 · HOLIDAY · Hamper</div></div>
+      <div style="border: 1px solid #DDD6FE; background: #FAFAFF; border-radius: 10px; padding: 12px; font-size: 13px; line-height: 1.6"><div style="font-weight: 600; color: #5925DC; margin-bottom: 4px">AI 摘要</div>长期活跃客户，近期无投诉。上次沟通咨询了稳健型产品，尚未跟进。</div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{isHistory}}" hint-placeholder-val="{{ false }}">
+    <ol style="list-style: none; margin: 0; padding: 16px; display: flex; flex-direction: column; gap: 14px; font-size: 13px">
+      <li style="display: flex; gap: 10px"><span style="width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: #98A2B3"></span><div><b>Task 创建</b> · 信号：生日 14 天内<div style="color: #475467">今天 09:00 · system</div></div></li>
+      <li style="display: flex; gap: 10px"><span style="width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: #7A5AF8"></span><div><b>AI 保存草稿</b> · 6 个字段<div style="color: #475467">今天 09:12 · agent（代 Amy Chen）</div></div></li>
+      <sc-if value="{{submitted}}" hint-placeholder-val="{{ false }}">
+        <li style="display: flex; gap: 10px"><span style="width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: #2F54EB"></span><div><b>提交</b> · 第 1 轮 · 修改 1 个 AI 建议<div style="color: #475467">刚刚 · Amy Chen</div></div></li>
+        <li style="display: flex; gap: 10px"><span style="width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: #DC6803"></span><div><b>资格判定</b> · 1 项未通过<div style="color: #475467">刚刚 · system</div></div></li>
+        <li style="display: flex; gap: 10px"><span style="width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: #2F54EB"></span><div><b>ITSM 建单</b> · ITSM-4471 · PENDING_APPROVAL<div style="color: #475467">刚刚 · system · trace 7f3a…</div></div></li>
+      </sc-if>
+    </ol>
+  </sc-if>
+</aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1040}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'gift', submitted: false, sessionOpen: false, plusOpen: false, composer: '', daily: true, caseOn: false, card: false };
+  }
+  sw(on) {
+    return {
+      track: 'position: relative; width: 36px; height: 20px; border-radius: 10px; border: 0; padding: 0; flex: none; background: ' + (on ? '#2F54EB' : '#D0D5DD'),
+      knob: 'position: absolute; top: 2px; left: ' + (on ? '18px' : '2px') + '; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(16,24,40,.2)'
+    };
+  }
+  renderVals() {
+    const st = this.state;
+    const tab = st.tab;
+    const on = 'padding: 9px 12px; border: 0; background: transparent; font-size: 14px; font-weight: 600; color: #101828; border-bottom: 2px solid #2F54EB; margin-bottom: -1px';
+    const off = 'padding: 9px 12px; border: 0; background: transparent; font-size: 14px; font-weight: 500; color: #475467; border-bottom: 2px solid transparent; margin-bottom: -1px';
+    const d = this.sw(st.daily), c = this.sw(st.caseOn);
+    return {
+      isGift: tab === 'gift', isVip: tab === 'vip', isHistory: tab === 'history',
+      giftTab: tab === 'gift' ? on : off, vipTab: tab === 'vip' ? on : off, historyTab: tab === 'history' ? on : off,
+      submitted: st.submitted, draft: !st.submitted,
+      sessionOpen: st.sessionOpen, plusOpen: st.plusOpen,
+      slashOpen: st.composer.startsWith('/') && !st.plusOpen,
+      composer: st.composer,
+      daily: st.daily, caseOn: st.caseOn,
+      dailySwitch: d.track, dailyKnob: d.knob, caseSwitch: c.track, caseKnob: c.knob,
+      enabledCount: 1 + (st.daily ? 1 : 0) + (st.caseOn ? 1 : 0) + (st.card ? 1 : 0),
+      cardAdded: st.card, cardNotAdded: !st.card,
+      showGift: () => this.setState({ tab: 'gift' }),
+      showVip: () => this.setState({ tab: 'vip' }),
+      showHistory: () => this.setState({ tab: 'history' }),
+      submit: () => this.setState({ submitted: true }),
+      reset: () => this.setState({ submitted: false, tab: 'gift' }),
+      toggleSession: () => this.setState({ sessionOpen: !st.sessionOpen, plusOpen: false }),
+      togglePlus: () => this.setState({ plusOpen: !st.plusOpen, sessionOpen: false }),
+      toggleDaily: () => this.setState({ daily: !st.daily }),
+      toggleCase: () => this.setState({ caseOn: !st.caseOn }),
+      addCard: () => this.setState({ card: true }),
+      openSlash: () => this.setState({ composer: '/', plusOpen: false, sessionOpen: false }),
+      pickGift: () => this.setState({ composer: '', tab: 'gift' }),
+      onType: (e) => this.setState({ composer: e.target.value })
+    };
+  }
+}
+</script>
+</body>
+</html>

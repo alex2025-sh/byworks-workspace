@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Bywork 工作台 · IM 模式</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Inter,"PingFang SC","Noto Sans SC",system-ui,sans-serif;color:#101828;background:#fff}
+a{color:#2F54EB;text-decoration:none}a:hover{color:#1D39C4}
+button{font-family:inherit;cursor:pointer}
+*{box-sizing:border-box}
+</style>
+</helmet>
+<div style="display: flex; flex-wrap: wrap; min-height: 980px; width: 100%; background: #FFFFFF; font-size: 14px">
+
+<!-- ========== Left: conversation list ========== -->
+<nav aria-label="会话列表" style="flex: 1 1 280px; max-width: 300px; background: #F6F7F9; border-right: 1px solid #E4E7EC; display: flex; flex-direction: column; padding: 14px 12px; gap: 12px">
+  <div style="display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; padding: 2px 6px"><span style="width: 26px; height: 26px; border-radius: 7px; background: #101828; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 13px">B</span>Bywork</div>
+  <div role="group" aria-label="模式" style="display: flex; background: #EAECF0; border-radius: 8px; padding: 3px">
+    <a href="Main.dc.html" style="flex: 1; text-align: center; padding: 6px 0; border-radius: 6px; color: #475467">AI 工作台</a>
+    <a href="IM.dc.html" style="flex: 1; text-align: center; padding: 6px 0; border-radius: 6px; background: #fff; color: #101828; font-weight: 600; box-shadow: 0 1px 2px rgba(16,24,40,.08)">IM 会话 <span style="background: #D92D20; color: #fff; border-radius: 9px; padding: 0 6px; font-size: 11px">3</span></a>
+  </div>
+  <div style="display: flex; align-items: center; gap: 8px; border: 1px solid #D0D5DD; background: #fff; border-radius: 8px; padding: 8px 10px; color: #475467"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg><label for="q" style="position: absolute; left: -9999px">搜索客户</label><input id="q" placeholder="搜索客户 / UID" style="border: 0; outline: none; font: inherit; flex: 1; background: transparent"></div>
+  <div style="display: flex; gap: 6px; font-size: 12px; flex-wrap: wrap">
+    <span style="padding: 4px 10px; border-radius: 12px; background: #101828; color: #fff">全部</span>
+    <span style="padding: 4px 10px; border-radius: 12px; background: #fff; border: 1px solid #E4E7EC; color: #344054">未回复 3</span>
+    <span style="padding: 4px 10px; border-radius: 12px; background: #fff; border: 1px solid #E4E7EC; color: #344054">超时</span>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 2px">
+    <a href="#" style="display: flex; gap: 10px; padding: 10px; border-radius: 10px; background: #fff; border: 1px solid #C7D2FE; color: #101828">
+      <span style="position: relative; flex: none; width: 36px; height: 36px; border-radius: 50%; background: #FDF2FA; color: #C11574; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">AW<span style="position: absolute; right: -3px; bottom: -3px; width: 16px; height: 16px; border-radius: 50%; background: #12B76A; color: #fff; font-size: 9px; display: inline-flex; align-items: center; justify-content: center; border: 2px solid #fff">W</span></span>
+      <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="display: flex; justify-content: space-between"><span style="font-weight: 600">Alice Wong</span><span style="font-size: 12px; color: #B42318; font-weight: 600">等待 4 分钟</span></span><span style="font-size: 12px; color: #475467; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">VIP 5 · 想了解稳健点的产品…</span></span>
+    </a>
+    <a href="#" style="display: flex; gap: 10px; padding: 10px; border-radius: 10px; color: #101828">
+      <span style="position: relative; flex: none; width: 36px; height: 36px; border-radius: 50%; background: #EFF8FF; color: #175CD3; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">KT<span style="position: absolute; right: -3px; bottom: -3px; width: 16px; height: 16px; border-radius: 50%; background: #2E90FA; color: #fff; font-size: 9px; display: inline-flex; align-items: center; justify-content: center; border: 2px solid #fff">T</span></span>
+      <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="display: flex; justify-content: space-between"><span style="font-weight: 600">Kenji Tan</span><span style="background: #D92D20; color: #fff; border-radius: 9px; padding: 0 6px; font-size: 11px">2</span></span><span style="font-size: 12px; color: #475467; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">VIP 7 · 提现什么时候到账？</span></span>
+    </a>
+    <a href="#" style="display: flex; gap: 10px; padding: 10px; border-radius: 10px; color: #101828">
+      <span style="position: relative; flex: none; width: 36px; height: 36px; border-radius: 50%; background: #ECFDF3; color: #067647; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">王<span style="position: absolute; right: -3px; bottom: -3px; width: 16px; height: 16px; border-radius: 50%; background: #07C160; color: #fff; font-size: 8px; display: inline-flex; align-items: center; justify-content: center; border: 2px solid #fff">企</span></span>
+      <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="display: flex; justify-content: space-between"><span style="font-weight: 600">王总</span><span style="font-size: 12px; color: #475467">昨天</span></span><span style="font-size: 12px; color: #475467; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">VIP 6 · 好的，谢谢</span></span>
+    </a>
+    <a href="#" style="display: flex; gap: 10px; padding: 10px; border-radius: 10px; color: #101828">
+      <span style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: #F2F4F7; color: #344054; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px">BL</span>
+      <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="display: flex; justify-content: space-between"><span style="font-weight: 600">Bob Li</span><span style="font-size: 12px; color: #475467">周一</span></span><span style="font-size: 12px; color: #475467; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">VIP 3 · 流失风险待办关联</span></span>
+    </a>
+  </div>
+  <div style="margin-top: auto; font-size: 12px; color: #475467; border-top: 1px solid #E4E7EC; padding: 10px 6px 0; line-height: 1.5">所有会话经企业通道（WhatsApp Business / Telegram / 企业微信）收发并归档</div>
+</nav>
+
+<!-- ========== Center: VIP conversation ========== -->
+<main style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; background: #FCFCFD">
+  <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 24px; border-bottom: 1px solid #E4E7EC; background: #fff">
+    <div style="display: flex; align-items: center; gap: 12px">
+      <span style="width: 38px; height: 38px; border-radius: 50%; background: #FDF2FA; color: #C11574; display: inline-flex; align-items: center; justify-content: center; font-weight: 700">AW</span>
+      <div><div style="display: flex; gap: 8px; align-items: center"><span style="font-weight: 600; font-size: 16px">Alice Wong</span><span style="font-size: 12px; padding: 1px 8px; border-radius: 10px; background: #FDF2FA; color: #C11574; font-weight: 600">VIP 5</span></div><div style="font-size: 12px; color: #475467">WhatsApp Business · 客户本地时间 10:06 · 偏好中文</div></div>
+    </div>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+      <span style="font-size: 12px; color: #067647; background: #ECFDF3; padding: 3px 10px; border-radius: 12px">已归档 · 合规留存</span>
+      <a href="Main.dc.html" style="font-size: 13px; padding: 7px 12px; border: 1px solid #D0D5DD; border-radius: 8px; color: #344054">关联待办 1</a>
+    </div>
+  </header>
+
+  <div style="flex: 1; overflow: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 12px; max-width: 780px; width: 100%; margin: 0 auto">
+    <div style="align-self: center; font-size: 12px; color: #475467">今天</div>
+    <sc-for list="{{messages}}" as="m" hint-placeholder-count="3">
+      <div style="{{m.rowStyle}}">
+        <div style="{{m.bubbleStyle}}">{{m.text}}</div>
+        <div style="font-size: 11px; color: #475467; display: flex; gap: 6px; align-items: center">{{m.time}}<sc-if value="{{m.ai}}" hint-placeholder-val="{{ false }}"><span style="color: #5925DC; background: #F4F3FF; padding: 0 6px; border-radius: 4px">AI 辅助 · 合规检查通过</span></sc-if></div>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="padding: 0 24px 20px; max-width: 828px; width: 100%; margin: 0 auto">
+    <div style="border: 1px solid #98A2B3; background: #fff; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+      <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; gap: 8px; flex-wrap: wrap">
+        <span style="color: #344054; font-weight: 600">发送给 Alice Wong · WhatsApp Business</span>
+        <sc-if value="{{hasAiDraft}}" hint-placeholder-val="{{ false }}"><span style="color: #93370D; background: #FFFAEB; padding: 2px 8px; border-radius: 6px">含 AI 起草内容，发送前请核对</span></sc-if>
+      </div>
+      <label for="reply" style="position: absolute; left: -9999px">回复客户</label>
+      <textarea id="reply" rows="3" value="{{composer}}" onChange="{{onType}}" placeholder="回复客户…" style="border: 0; resize: none; font: inherit; outline: none; color: #101828; line-height: 1.55"></textarea>
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap">
+        <div style="display: flex; gap: 6px; flex-wrap: wrap">
+          <button style="padding: 5px 10px; border: 1px solid #E4E7EC; background: #fff; border-radius: 6px; font-size: 12px; color: #344054">AI 改写语气</button>
+          <button style="padding: 5px 10px; border: 1px solid #E4E7EC; background: #fff; border-radius: 6px; font-size: 12px; color: #344054">翻译</button>
+          <button style="padding: 5px 10px; border: 1px solid #E4E7EC; background: #fff; border-radius: 6px; font-size: 12px; color: #344054">话术模板</button>
+        </div>
+        <button onClick="{{send}}" style="padding: 8px 18px; border: 0; background: #12B76A; color: #fff; border-radius: 8px; font-size: 14px; font-weight: 600">发送</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ========== Right: AI copilot (internal) ========== -->
+<aside aria-label="AI 助手" style="flex: 1 1 380px; max-width: 440px; border-left: 1px solid #E4E7EC; display: flex; flex-direction: column; background: #FAFAFF">
+  <div style="display: flex; gap: 4px; padding: 10px 12px 0; border-bottom: 1px solid #E4E7EC; background: #fff">
+    <span style="padding: 9px 12px; font-weight: 600; border-bottom: 2px solid #7A5AF8; margin-bottom: -1px">AI 助手</span>
+    <span style="padding: 9px 12px; color: #475467">客户 360</span>
+    <a href="Main.dc.html" style="padding: 9px 12px; color: #475467">表单</a>
+  </div>
+  <div style="display: flex; align-items: center; gap: 8px; padding: 8px 14px; background: #F4F3FF; color: #5925DC; font-size: 12px; font-weight: 600"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>内部区域 · 客户不可见</div>
+
+  <div style="flex: 1; overflow: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px">
+    <section style="background: #fff; border: 1px solid #E4E7EC; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 6px">
+      <div style="font-size: 12px; color: #475467">识别到客户意图</div>
+      <div style="display: flex; gap: 6px; flex-wrap: wrap"><span style="padding: 2px 10px; border-radius: 12px; background: #EEF2FF; color: #1D39C4; font-size: 13px; font-weight: 600">产品咨询</span><span style="padding: 2px 10px; border-radius: 12px; background: #F2F4F7; color: #344054; font-size: 13px">关注：稳健 / 波动</span></div>
+      <div style="font-size: 12px; color: #475467">KYC 风险偏好：平衡型 · 来源 vip.get_profile</div>
+    </section>
+
+    <section style="background: #fff; border: 1px solid #E4E7EC; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 600">可推荐产品</span><span style="font-size: 11px; color: #067647; background: #ECFDF3; padding: 2px 8px; border-radius: 10px">已过适当性校验</span></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid #F2F4F7; padding-top: 10px"><div><div style="font-weight: 600">[产品 A]</div><div style="font-size: 12px; color: #475467">稳健型 · 适合平衡型及以上</div></div><button onClick="{{insertA}}" style="padding: 5px 10px; border: 1px solid #BDB4FE; background: #fff; color: #5925DC; border-radius: 6px; font-size: 12px; white-space: nowrap">插入回复</button></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px solid #F2F4F7; padding-top: 10px"><div><div style="font-weight: 600">[产品 B]</div><div style="font-size: 12px; color: #475467">低波动 · 适合平衡型及以上</div></div><button onClick="{{insertB}}" style="padding: 5px 10px; border: 1px solid #BDB4FE; background: #fff; color: #5925DC; border-radius: 6px; font-size: 12px; white-space: nowrap">插入回复</button></div>
+      <div style="font-size: 12px; color: #475467">候选来自合规审核产品目录；AI 只负责排序和话术</div>
+    </section>
+
+    <section style="background: #fff; border: 1px solid #DDD6FE; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+      <div style="font-weight: 600">回复草稿</div>
+      <p style="margin: 0; line-height: 1.6; font-size: 13px; color: #344054">Alice 您好，理解您的顾虑。按您的风险偏好，目前有两款稳健型产品可以了解：[产品 A] 和 [产品 B]。我整理一份对比发您，或者约个时间电话细聊？</p>
+      <div style="display: flex; gap: 6px; flex-wrap: wrap">
+        <button onClick="{{insertDraft}}" style="padding: 6px 12px; border: 0; background: #7A5AF8; color: #fff; border-radius: 6px; font-size: 13px; font-weight: 600">插入回复框</button>
+        <button style="padding: 6px 12px; border: 1px solid #D0D5DD; background: #fff; color: #344054; border-radius: 6px; font-size: 13px">更简短</button>
+        <button style="padding: 6px 12px; border: 1px solid #D0D5DD; background: #fff; color: #344054; border-radius: 6px; font-size: 13px">英文</button>
+      </div>
+    </section>
+
+    <section style="background: #fff; border: 1px solid #E4E7EC; border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 6px; font-size: 13px">
+      <div style="font-weight: 600">相关数据</div>
+      <div style="display: flex; justify-content: space-between"><span style="color: #475467">近 30 天入金</span><span>[金额]</span></div>
+      <div style="display: flex; justify-content: space-between"><span style="color: #475467">近 30 天出金</span><span>[金额]</span></div>
+      <div style="display: flex; justify-content: space-between"><span style="color: #475467">上次推荐记录</span><span>无</span></div>
+      <div style="font-size: 11px; color: #475467">来源 bydata · 截至 10:06</div>
+    </section>
+  </div>
+
+  <div style="padding: 12px 14px; border-top: 1px solid #E4E7EC; background: #fff">
+    <div style="display: flex; align-items: center; gap: 8px; border: 1px solid #BDB4FE; border-radius: 10px; padding: 8px 10px; background: #FAFAFF">
+      <label for="ask-ai" style="position: absolute; left: -9999px">向 AI 提问</label>
+      <input id="ask-ai" placeholder="问 AI：他上个月出入金情况？（仅内部）" style="border: 0; outline: none; font: inherit; flex: 1; background: transparent; font-size: 13px">
+      <button aria-label="问 AI" style="border: 0; background: #7A5AF8; color: #fff; border-radius: 6px; padding: 5px 8px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"></path></svg></button>
+    </div>
+  </div>
+</aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      composer: '', aiDraft: false,
+      messages: [
+        { who: 'vip', text: 'Hi Amy，最近市场波动有点大', time: '10:02' },
+        { who: 'rm', text: '明白，您主要担心哪一部分？', time: '10:05' },
+        { who: 'vip', text: '想把一部分资金放到稳健点的产品，你们最近有什么推荐吗？', time: '10:06' }
+      ]
+    };
+  }
+  insert(text) {
+    const cur = this.state.composer;
+    this.setState({ composer: cur ? cur + '\n' + text : text, aiDraft: true });
+  }
+  renderVals() {
+    const rowVip = 'display: flex; flex-direction: column; align-items: flex-start; gap: 4px';
+    const rowRm = 'display: flex; flex-direction: column; align-items: flex-end; gap: 4px';
+    const bVip = 'max-width: 72%; background: #FFFFFF; border: 1px solid #E4E7EC; border-radius: 14px 14px 14px 4px; padding: 9px 13px; line-height: 1.55; white-space: pre-line';
+    const bRm = 'max-width: 72%; background: #D1FADF; color: #053321; border-radius: 14px 14px 4px 14px; padding: 9px 13px; line-height: 1.55; white-space: pre-line';
+    return {
+      messages: this.state.messages.map((m) => ({ ...m, rowStyle: m.who === 'vip' ? rowVip : rowRm, bubbleStyle: m.who === 'vip' ? bVip : bRm, ai: !!m.ai })),
+      composer: this.state.composer,
+      hasAiDraft: this.state.aiDraft && this.state.composer.length > 0,
+      onType: (e) => this.setState({ composer: e.target.value }),
+      insertA: () => this.insert('[产品 A]：稳健型，适合您的风险偏好，我可以发您详细说明。'),
+      insertB: () => this.insert('[产品 B]：波动较低，也可以作为备选。'),
+      insertDraft: () => this.insert('Alice 您好，理解您的顾虑。按您的风险偏好，目前有两款稳健型产品可以了解：[产品 A] 和 [产品 B]。我整理一份对比发您，或者约个时间电话细聊？'),
+      send: () => {
+        const text = this.state.composer.trim();
+        if (!text) return;
+        this.setState({ messages: [...this.state.messages, { who: 'rm', text, time: '10:09', ai: this.state.aiDraft }], composer: '', aiDraft: false });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
