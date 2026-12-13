@@ -101,6 +101,9 @@ type Repository interface {
 	FindOpenByTask(ctx context.Context, taskID string) (*GiftRequest, error)
 	FindByIdempotencyKey(ctx context.Context, key string) (*GiftRequest, error)
 	FindByTicket(ctx context.Context, ticketID string) (*GiftRequest, error)
+	// ListByStates returns up to limit requests in any of the given states,
+	// least recently updated first. Used by the dispatch poller.
+	ListByStates(ctx context.Context, states []State, limit int) ([]*GiftRequest, error)
 }
 
 type Clock interface{ Now() time.Time }

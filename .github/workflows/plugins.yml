@@ -43,6 +43,18 @@ jobs:
     strategy:
       matrix:
         plugin: [request-gift]
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: test
+          MYSQL_DATABASE: plugin_test
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -ptest"
+          --health-interval=5s --health-timeout=3s --health-retries=30
+    env:
+      MYSQL_TEST_DSN: root:test@tcp(127.0.0.1:3306)/plugin_test?parseTime=true
     defaults:
       run:
         working-directory: plugins/${{ matrix.plugin }}/server
@@ -53,4 +65,5 @@ jobs:
           go-version: "1.24"
       - run: test -z "$(gofmt -l .)"
       - run: go vet ./...
-      - run: go test ./... -race -cover
+      # -p 1: packages that use MySQL share one test database
+      - run: go test ./... -race -cover -p 1

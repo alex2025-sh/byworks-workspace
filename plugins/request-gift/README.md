@@ -13,7 +13,8 @@ RM 在 VIP Task 上为客户申请礼物。原则是**确定性逻辑放在核�
 | `mcp.json` | 依赖的平台原子能力和调用方限制；plugin 自身只有 3 个工具，没有提交工具 | — |
 | `hooks/hooks.json` | 高风险写操作只允许 workflow 调用、提交需要人工点击、记录字段来源、写入 Task History、禁止承诺性话术 | 全链路记录在原 Task History |
 | `workflow/gift-request.workflow.yaml` | 提交后的状态机声明 | 校验 → 三项直发条件 → ITSM / 下发 → 结果 |
-| `server/giftrequest/` | Go 参考实现：状态机、资格判定、表单校验、幂等、agent 工具、内存适配器、20 个测试 | 全部确定性节点 |
+| `server/giftrequest/` | Go 参考实现：状态机、资格判定、表单校验、幂等、agent 工具、内存适配器、单元测试 | 全部确定性节点 |
+| `server/cmd/`、`server/internal/` | 可部署的服务：MCP 入口（3 个工具）、表单/回调/心跳 HTTP 接口、MySQL 存储层，见 `server/README.md` | — |
 | `evals/cases.jsonl` | skill 的评测用例（预填正确性、话术约束、边界情况） | — |
 
 ## 状态机
@@ -51,10 +52,13 @@ DRAFT ──(round 1 且三项通过)──────────────�
 
 ## 运行
 
+状态机目前由 Go 服务驱动（`service.go` 是唯一来源，`workflow.yaml` 只当文档），引擎支持等待外部回调后再迁移。
+
 ```bash
 cd server && go test ./... -race -cover
+cd server && PLATFORM_ADAPTERS=dev go run ./cmd/request-gift   # 本地起服务，详见 server/README.md
 ```
 
 ## 接入平台需要实现的适配器
 
-`server/giftrequest/ports.go` 中的接口一一对应平台原子能力：`TaskStore`、`VIPProfiles`、`GiftHistory`、`EligibilityConfig`、`FormSchemas`、`ITSM`、`VIPOps`、`Repository`。`Repository` 需要两个数据库约束：`unique(task_id) where state is open`，以及基于 version 的乐观锁。
+`server/giftrequest/ports.go` 中的接口一一对应平台原子能力：`TaskStore`、`VIPProfiles`、`GiftHistory`、`EligibilityConfig`、`FormSchemas`、`ITSM`、`VIPOps`、`Repository`。`Repository` 已有 MySQL 实现（`server/internal/mysqlrepo`），含 `unique(task_id) where state is open`、基于 version 的乐观锁和幂等键主键；其余适配器还没写，服务目前只能以 `PLATFORM_ADAPTERS=dev` 运行。

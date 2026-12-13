@@ -161,4 +161,7 @@ var (
 	ErrInvalidState    = errors.New("operation not allowed in current state")
 	ErrNotFound        = errors.New("not found")
 	ErrValidation      = errors.New("form validation failed")
+	// ErrConflict is returned by Repository.Update when the stored version no
+	// longer matches (optimistic lock), e.g. two concurrent clicks on submit.
+	ErrConflict = errors.New("gift request was modified concurrently")
 )

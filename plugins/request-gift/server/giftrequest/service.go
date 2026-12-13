@@ -193,6 +193,12 @@ func (s *Service) Submit(ctx context.Context, cmd SubmitCommand) (*GiftRequest, 
 	r.SchemaVersion = schema.Version
 	r.SubmittedAt = now
 	r.IdempotencyKeys = append(r.IdempotencyKeys, cmd.IdempotencyKey)
+	// Claim the submission before any external call: a concurrent click on the
+	// same draft loses the optimistic lock here (ErrConflict) instead of
+	// creating a second ITSM ticket or a second dispatch.
+	if err := s.save(ctx, r); err != nil {
+		return nil, err
+	}
 	s.history(ctx, cmd.TraceID, r, "submitted", r.State, r.State, cmd.Actor, "", map[string]any{"provenance": r.Provenance})
 
 	elig := s.Eligibility.Evaluate(ctx, r.UID, r.GiftType(), now)
@@ -249,6 +255,9 @@ func (s *Service) Resubmit(ctx context.Context, cmd ResubmitCommand) (*GiftReque
 	r.FailureReason = ""
 	r.ITSMTicketID, r.ITSMTicketURL = "", ""
 	r.IdempotencyKeys = append(r.IdempotencyKeys, cmd.IdempotencyKey)
+	if err := s.save(ctx, r); err != nil { // claim, see Submit
+		return nil, err
+	}
 	s.history(ctx, cmd.TraceID, r, "resubmitted", r.State, r.State, cmd.Actor, "", map[string]any{"round": r.Round})
 
 	// Re-evaluate so approvers see current evidence; routing is always ITSM.
@@ -352,6 +361,32 @@ func (s *Service) PollDispatch(ctx context.Context, trace, requestID string) err
 		res = DispatchResult{Status: DispatchPending, Reason: "query failed: " + err.Error()}
 	}
 	return s.applyDispatch(ctx, trace, r, res)
+}
+
+// PollStats summarises one PollPending run.
+type PollStats struct {
+	Scanned int      `json:"scanned"`
+	Failed  int      `json:"failed"`
+	Errors  []string `json:"errors,omitempty"`
+}
+
+// PollPending is the XXL-Job heartbeat entry: it polls VIP OPS for up to limit
+// requests still waiting on a dispatch result, oldest first. One request's
+// error does not stop the batch.
+func (s *Service) PollPending(ctx context.Context, trace string, limit int) (PollStats, error) {
+	rs, err := s.Repo.ListByStates(ctx, []State{StateDispatching, StateDispatchPending}, limit)
+	if err != nil {
+		return PollStats{}, err
+	}
+	var st PollStats
+	for _, r := range rs {
+		st.Scanned++
+		if err := s.PollDispatch(ctx, trace, r.ID); err != nil {
+			st.Failed++
+			st.Errors = append(st.Errors, r.ID+": "+err.Error())
+		}
+	}
+	return st, nil
 }
 
 // OnDispatchResult is the VIP OPS callback. It can also resolve a timed-out request.
