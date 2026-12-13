@@ -12,13 +12,16 @@ import (
 	"fmt"
 	"log/slog"
 	"net/http"
+	"slices"
 	"strconv"
+	"strings"
 	"time"
 
 	_ "github.com/go-sql-driver/mysql"
 
 	gr "bywork.internal/plugins/request-gift/giftrequest"
 	"bywork.internal/plugins/request-gift/internal/devstub"
+	"bywork.internal/plugins/request-gift/internal/extclient"
 	"bywork.internal/plugins/request-gift/internal/httpapi"
 	"bywork.internal/plugins/request-gift/internal/mcpserver"
 	"bywork.internal/plugins/request-gift/internal/mysqlrepo"
@@ -26,12 +29,20 @@ import (
 
 type Config struct {
 	Addr        string
-	Adapters    string // only "dev" exists today
+	Adapters    string // "dev" (everything in-process) or "http" (ITSM and VIP OPS over HTTP)
 	MySQLDSN    string // empty: in-memory store (dev only)
 	AutoMigrate bool
 	Auth        httpapi.Auth
 	PollBatch   int
 	Version     string
+	External    External // used when Adapters == "http"
+}
+
+// External is where ITSM and VIP OPS live in "http" mode. Today these point
+// at cmd/mock-external; the real systems only need new URLs and tokens.
+type External struct {
+	ITSMURL, ITSMToken     string
+	VIPOpsURL, VIPOpsToken string
 }
 
 // ConfigFromEnv reads the configuration. Outside dev mode every secret and
@@ -49,6 +60,10 @@ func ConfigFromEnv(getenv func(string) string) (Config, error) {
 			JobToken:     getenv("JOB_TOKEN"),
 		},
 		Version: def(getenv("SERVICE_VERSION"), "dev"),
+		External: External{
+			ITSMURL: getenv("ITSM_BASE_URL"), ITSMToken: getenv("ITSM_API_TOKEN"),
+			VIPOpsURL: getenv("VIPOPS_BASE_URL"), VIPOpsToken: getenv("VIPOPS_API_TOKEN"),
+		},
 	}
 	if v := getenv("POLL_BATCH"); v != "" {
 		n, err := strconv.Atoi(v)
@@ -63,11 +78,26 @@ func ConfigFromEnv(getenv func(string) string) (Config, error) {
 		c.Auth.ITSMToken = def(c.Auth.ITSMToken, "dev-itsm")
 		c.Auth.VIPOpsToken = def(c.Auth.VIPOpsToken, "dev-vipops")
 		c.Auth.JobToken = def(c.Auth.JobToken, "dev-job")
+	case "http":
+		var missing []string
+		for k, v := range map[string]string{
+			"ITSM_BASE_URL": c.External.ITSMURL, "ITSM_API_TOKEN": c.External.ITSMToken,
+			"VIPOPS_BASE_URL": c.External.VIPOpsURL, "VIPOPS_API_TOKEN": c.External.VIPOpsToken,
+			"GATEWAY_TOKEN": c.Auth.GatewayToken, "ITSM_CALLBACK_TOKEN": c.Auth.ITSMToken,
+			"VIPOPS_CALLBACK_TOKEN": c.Auth.VIPOpsToken, "JOB_TOKEN": c.Auth.JobToken,
+		} {
+			if v == "" {
+				missing = append(missing, k)
+			}
+		}
+		if len(missing) > 0 {
+			slices.Sort(missing)
+			return c, fmt.Errorf("PLATFORM_ADAPTERS=http needs %s", strings.Join(missing, ", "))
+		}
 	case "":
-		return c, errors.New("PLATFORM_ADAPTERS is required; only \"dev\" is implemented so far " +
-			"(real adapters for task, vip-profile, gift-history, thresholds, vip-ops and itsm are still to be written)")
+		return c, errors.New("PLATFORM_ADAPTERS is required: \"dev\" (all in-process) or \"http\" (ITSM and VIP OPS over HTTP)")
 	default:
-		return c, fmt.Errorf("PLATFORM_ADAPTERS=%q is not implemented yet; only \"dev\" exists", c.Adapters)
+		return c, fmt.Errorf("PLATFORM_ADAPTERS=%q is not supported; use \"dev\" or \"http\"", c.Adapters)
 	}
 	return c, nil
 }
@@ -124,18 +154,35 @@ func Build(ctx context.Context, cfg Config, log *slog.Logger) (*App, error) {
 		log.Warn("MYSQL_DSN not set: using the in-memory store; data is lost on restart")
 	}
 
-	// Only dev adapters exist today (ConfigFromEnv rejects anything else).
+	// Task, VIP profile, gift history and thresholds always come from devstub
+	// for now; in "http" mode ITSM and VIP OPS (incl. the form schema) are
+	// real HTTP calls.
 	p := devstub.New(clock.Now())
-	log.Warn("PLATFORM_ADAPTERS=dev: task, VIP, ITSM and VIP OPS calls go to local stand-ins")
+	var (
+		itsm    gr.ITSM        = p.ITSM
+		vipops  gr.VIPOps      = p.VIPOps
+		schemas gr.FormSchemas = p.Schemas
+	)
+	switch cfg.Adapters {
+	case "http":
+		hc := &http.Client{Timeout: 10 * time.Second}
+		itsm = extclient.ITSM{Client: extclient.Client{BaseURL: cfg.External.ITSMURL, Token: cfg.External.ITSMToken, HTTP: hc}}
+		v := extclient.VIPOps{Client: extclient.Client{BaseURL: cfg.External.VIPOpsURL, Token: cfg.External.VIPOpsToken, HTTP: hc}}
+		vipops, schemas = v, v
+		log.Warn("PLATFORM_ADAPTERS=http: ITSM and VIP OPS over HTTP; task, VIP profile, gift history and thresholds still from local stand-ins",
+			"itsm", cfg.External.ITSMURL, "vipops", cfg.External.VIPOpsURL)
+	default:
+		log.Warn("PLATFORM_ADAPTERS=dev: task, VIP, ITSM and VIP OPS calls go to local stand-ins")
+	}
 
 	svc := &gr.Service{
 		Cfg:         gr.DefaultConfig(),
 		Repo:        repo,
 		Tasks:       p.Tasks,
-		Schemas:     p.Schemas,
+		Schemas:     schemas,
 		Eligibility: gr.Eligibility{Profiles: p.Profiles, History: p.History, Config: p.Thresholds},
-		ITSM:        p.ITSM,
-		VIPOps:      p.VIPOps,
+		ITSM:        itsm,
+		VIPOps:      vipops,
 		Clock:       clock,
 		IDs:         randomIDs{},
 	}

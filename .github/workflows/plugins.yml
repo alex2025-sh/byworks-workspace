@@ -67,3 +67,7 @@ jobs:
       - run: go vet ./...
       # -p 1: packages that use MySQL share one test database
       - run: go test ./... -race -cover -p 1
+      # End to end against the mock ITSM / VIP OPS, same script as the test environment
+      - name: e2e (mock ITSM and VIP OPS)
+        if: hashFiles(format('plugins/{0}/server/deploy/test/run-local.sh', matrix.plugin)) != ''
+        run: MYSQL_DSN="$MYSQL_TEST_DSN" deploy/test/run-local.sh

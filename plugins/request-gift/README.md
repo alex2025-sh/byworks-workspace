@@ -61,4 +61,4 @@ cd server && PLATFORM_ADAPTERS=dev go run ./cmd/request-gift   # 本地起服务
 
 ## 接入平台需要实现的适配器
 
-`server/giftrequest/ports.go` 中的接口一一对应平台原子能力：`TaskStore`、`VIPProfiles`、`GiftHistory`、`EligibilityConfig`、`FormSchemas`、`ITSM`、`VIPOps`、`Repository`。`Repository` 已有 MySQL 实现（`server/internal/mysqlrepo`），含 `unique(task_id) where state is open`、基于 version 的乐观锁和幂等键主键；其余适配器还没写，服务目前只能以 `PLATFORM_ADAPTERS=dev` 运行。
+`server/giftrequest/ports.go` 中的接口一一对应平台原子能力：`TaskStore`、`VIPProfiles`、`GiftHistory`、`EligibilityConfig`、`FormSchemas`、`ITSM`、`VIPOps`、`Repository`。`Repository` 已有 MySQL 实现（`server/internal/mysqlrepo`），含 `unique(task_id) where state is open`、基于 version 的乐观锁和幂等键主键；`ITSM`、`VIPOps`、`FormSchemas` 有 HTTP 适配器（`server/internal/extclient`），目前对接模拟服务（`server/cmd/mock-external`），测试环境见 `server/deploy/test`；其余适配器还只有本地替身。

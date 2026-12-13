@@ -341,7 +341,7 @@ func TestMCPRejectsMissingOrForeignIdentity(t *testing.T) {
 }
 
 func TestConfigRefusesUnimplementedAdapters(t *testing.T) {
-	for _, v := range []string{"", "platform"} {
+	for _, v := range []string{"", "platform", "http"} { // "http" without URLs and tokens must fail too
 		if _, err := ConfigFromEnv(func(k string) string {
 			if k == "PLATFORM_ADAPTERS" {
 				return v

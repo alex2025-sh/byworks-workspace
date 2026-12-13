@@ -23,7 +23,11 @@ XXL-Job ─────HTTP──► POST /v1/jobs/poll-dispatch?limit=200      
 | `internal/httpapi/` | 表单、回调、心跳的 HTTP 接口，错误码映射 |
 | `internal/mcpserver/` | 用官方 MCP Go SDK 暴露 3 个工具，Streamable HTTP，无状态 |
 | `internal/mysqlrepo/` | MySQL / TiDB 版 `Repository`，表结构在 `schema.sql` |
-| `internal/devstub/` | 平台原子能力的本地替身（Task、VIP、ITSM、VIP OPS） |
+| `internal/devstub/` | 平台原子能力的本地替身（Task、VIP、ITSM、VIP OPS），全在进程内 |
+| `internal/extclient/` | ITSM、VIP OPS 的 HTTP 适配器（`http` 模式用），建单字段写死 |
+| `internal/mockext/` | 模拟 ITSM 和 VIP OPS：内存存储，能审批、能回调插件 |
+| `cmd/mock-external/` | 模拟服务的 `main`，只用于测试环境 |
+| `deploy/test/` | 测试环境：`docker-compose.yml`、`run-local.sh`（不用 Docker）、`e2e.sh` |
 | `internal/app/` | 读配置、组装依赖、挂路由；端到端测试也在这里 |
 | `cmd/request-gift/` | `main`，优雅退出 |
 
@@ -53,10 +57,11 @@ ITSM、VIP OPS、XXL-Job 各用一个 Bearer token（`Authorization: Bearer ...`
 
 | 变量 | 说明 |
 |---|---|
-| `PLATFORM_ADAPTERS` | 必填。目前只有 `dev`（用 `internal/devstub` 的替身）。其他值会拒绝启动，因为真实适配器还没写 |
+| `PLATFORM_ADAPTERS` | 必填。`dev`：所有外部能力都用进程内替身。`http`：ITSM 和 VIP OPS（含表单 schema）走 HTTP，其余（Task、VIP 档案、礼物历史、阈值）仍用替身 |
+| `ITSM_BASE_URL`、`ITSM_API_TOKEN`、`VIPOPS_BASE_URL`、`VIPOPS_API_TOKEN` | `http` 模式必填。现在指向模拟服务，接真实系统时只改这几个值 |
 | `MYSQL_DSN` | 例如 `user:pass@tcp(host:3306)/giftrequest?parseTime=true`。为空时用内存存储（重启丢数据） |
 | `MYSQL_AUTO_MIGRATE` | `true` 时启动时执行 `schema.sql`（`CREATE TABLE IF NOT EXISTS`）；生产建议用自己的迁移工具跑同一个文件 |
-| `GATEWAY_TOKEN`、`ITSM_CALLBACK_TOKEN`、`VIPOPS_CALLBACK_TOKEN`、`JOB_TOKEN` | 各入口的密钥；`dev` 模式下默认是 `dev-gateway` / `dev-itsm` / `dev-vipops` / `dev-job` |
+| `GATEWAY_TOKEN`、`ITSM_CALLBACK_TOKEN`、`VIPOPS_CALLBACK_TOKEN`、`JOB_TOKEN` | 各入口的密钥；`dev` 模式下默认是 `dev-gateway` / `dev-itsm` / `dev-vipops` / `dev-job`，`http` 模式必填 |
 | `LISTEN_ADDR` | 默认 `:8080` |
 | `POLL_BATCH` | 每次心跳最多处理多少条，默认 200 |
 
@@ -74,6 +79,43 @@ curl -X POST -H 'Authorization: Bearer dev-job' localhost:8080/v1/jobs/poll-disp
 ```
 
 `devstub` 里有两个演示 Task：`task-dev-1`（VIP 5、Organic，直发）和 `task-dev-2`（Custom 来源，走 ITSM）。替身 VIP OPS 下发时先回 PENDING，下一次查询回 SUCCESS，方便走通心跳和回调。
+
+## 测试环境（模拟 ITSM 和 VIP OPS）
+
+`PLATFORM_ADAPTERS=http` 时，插件通过 `internal/extclient` 用 HTTP 调 ITSM 和 VIP OPS；`cmd/mock-external` 在一个进程里模拟这两个系统（`/itsm/...` 和 `/vipops/...` 两个前缀），并像真实系统一样回调插件的 `/v1/callbacks/*`。
+
+```
+             ┌───────────── 回调 /v1/callbacks/itsm、/vipops ─────────────┐
+             ▼                                                            │
+request-gift :8080 ──HTTP──► mock-external :9090  (/itsm/api/tickets, /vipops/api/gifts/...)
+    │  ▲                         ▲
+  MySQL  └── poller（代替 XXL-Job，每 15 秒调一次 /v1/jobs/poll-dispatch）
+                                 └── 测试人员：/itsm/mock/tickets/{id}/decision 审批
+```
+
+两种起法：
+
+```bash
+cd plugins/request-gift/server/deploy/test
+docker compose up -d --build && ./e2e.sh     # 插件 :18080，模拟服务 :19090，MySQL :13306
+# 不用 Docker（需要 Go；MYSQL_DSN 为空时用内存存储）：
+MYSQL_DSN='gift:gift@tcp(127.0.0.1:3306)/giftrequest?parseTime=true' ./run-local.sh
+```
+
+`e2e.sh` 走三条流程：`task-dev-1` 直发到 SUCCESS；`task-dev-2` 建 ITSM 单、模拟审批通过、下发到 SUCCESS；`task-dev-2` 审批拒绝到 REJECTED。CI 也会用 `run-local.sh` 跑一遍。
+
+模拟服务的行为：
+
+| 系统 | 行为 | 配置 |
+|---|---|---|
+| ITSM | 建单要求 `Idempotency-Key`，同一个键返回同一张单（插件用 `申请ID:轮次`）；单号 `MOCK-ITSM-<启动时间>-<序号>` | `MOCK_ITSM_AUTO_APPROVE=30s` 可让每张单自动通过 |
+| ITSM | `POST /itsm/mock/tickets/{id}/decision`，body `{"decision":"APPROVED|REJECTED|RETURNED","level":"COE"}`，会立即回调插件，并返回插件的响应 | |
+| VIP OPS | 下发按 `idempotency_key` 幂等；`gift_item` 含 `[fail]` 时直接 FAILED（规则 `MOCK_RULE_BLOCKED`），否则先 PENDING | |
+| VIP OPS | 查询结果：前 N 次 PENDING，之后 SUCCESS | `MOCK_VIPOPS_PENDING_QUERIES`（默认 0） |
+| VIP OPS | 延迟主动推送 SUCCESS；或 `POST /vipops/mock/dispatch-result` 强制 SUCCESS / FAILED 并回调 | `MOCK_VIPOPS_CALLBACK_DELAY=20s` |
+| 两者 | `GET /itsm/mock/tickets`、`GET /vipops/mock/dispatches` 看收到的请求 | |
+
+ITSM 建单的字段先写死：表单 `vip-gift-request-v1`、类别 `VIP_GIFT`、优先级 `P3`，详情只带审批需要的 uid、礼物类型、礼物、金额、原因、期望日期；收件人和联系方式不进 ITSM。网关身份头这次没动，测试环境用固定的 `test-gateway`。
 
 ## 测试
 
@@ -98,7 +140,7 @@ CI（`.github/workflows/plugins.yml`）加了 MySQL 8.0 service，会跑全部�
 
 ## 还没做的
 
-- **平台适配器**：`TaskStore`、`VIPProfiles`、`GiftHistory`、`EligibilityConfig`、`FormSchemas`、`ITSM`、`VIPOps` 的真实实现，需要平台各 MCP / 服务的接口。写好后在 `internal/app` 里按 `PLATFORM_ADAPTERS` 切换。在那之前服务只能以 `dev` 模式跑，适合联调和 staging 演示，不能接真实客户。
+- **平台适配器**：ITSM、VIP OPS 已有 HTTP 适配器，但接口格式是我们自己定的，接真实系统时要按对方 API 改 `internal/extclient`。`TaskStore`、`VIPProfiles`、`GiftHistory`、`EligibilityConfig` 还只有替身。现在的服务适合联调和测试环境，不能接真实客户。
 - **ITSM 轮询兜底**：设计里说没收到 ITSM 回调时轮询兜底，但 `ITSM` 接口还没有查询方法，要等 ITSM 的查询接口确定。
 - **ITSM 重复回调**：同一张单的第二次回调现在返回 409 `invalid_state`（VIP OPS 的重复回调返回 200）。要和 ITSM 确认它对非 2xx 是否会无限重试，再决定是否改成 200。
-- **部署清单**：只有 `Dockerfile`（这次在没有 Docker 的环境里写的，没实际构建过）；K8s Deployment、Service、密钥按平台模板补。
+- **部署清单**：有 `Dockerfile` 和测试环境的 `docker-compose.yml`，但都是在没有 Docker 的环境里写的，没实际构建过（同样的流程用 `run-local.sh` 跑通了）；K8s Deployment、Service、密钥按平台模板补。
