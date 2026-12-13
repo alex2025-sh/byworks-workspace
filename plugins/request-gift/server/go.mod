@@ -1,6 +1,6 @@
 module bywork.internal/plugins/request-gift
 
-go 1.24
+go 1.26.12
 
 require (
 	github.com/go-sql-driver/mysql v1.9.3
