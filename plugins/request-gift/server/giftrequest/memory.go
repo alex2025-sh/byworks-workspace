@@ -3,8 +3,9 @@ package giftrequest
 import (
 	"context"
 	"encoding/json"
-	"errors"
 	"fmt"
+	"slices"
+	"sort"
 	"sync"
 	"time"
 )
@@ -50,6 +51,9 @@ func (m *MemRepo) Create(_ context.Context, r *GiftRequest) error {
 			return ErrDuplicate // unique (task_id) where state is open
 		}
 	}
+	if m.keyOwnedByOther(r) {
+		return ErrConflict
+	}
 	r.Version = 1
 	m.put(r)
 	return nil
@@ -62,12 +66,29 @@ func (m *MemRepo) Update(_ context.Context, r *GiftRequest) error {
 	if cur == nil {
 		return ErrNotFound
 	}
-	if cur.Version != r.Version {
-		return errors.New("optimistic lock conflict")
+	if cur.Version != r.Version || m.keyOwnedByOther(r) {
+		return ErrConflict
 	}
 	r.Version++
 	m.put(r)
 	return nil
+}
+
+// keyOwnedByOther mirrors the primary key on idempotency keys in SQL: a key
+// belongs to exactly one request. Caller holds m.mu.
+func (m *MemRepo) keyOwnedByOther(r *GiftRequest) bool {
+	for id := range m.byID {
+		if id == r.ID {
+			continue
+		}
+		o := m.load(id)
+		for _, k := range r.IdempotencyKeys {
+			if slices.Contains(o.IdempotencyKeys, k) {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 func (m *MemRepo) Get(_ context.Context, id string) (*GiftRequest, error) {
@@ -110,6 +131,27 @@ func (m *MemRepo) FindByIdempotencyKey(_ context.Context, key string) (*GiftRequ
 
 func (m *MemRepo) FindByTicket(_ context.Context, ticketID string) (*GiftRequest, error) {
 	return m.find(func(r *GiftRequest) bool { return r.ITSMTicketID == ticketID })
+}
+
+func (m *MemRepo) ListByStates(_ context.Context, states []State, limit int) ([]*GiftRequest, error) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	var out []*GiftRequest
+	for id := range m.byID {
+		if r := m.load(id); slices.Contains(states, r.State) {
+			out = append(out, r)
+		}
+	}
+	sort.Slice(out, func(i, j int) bool {
+		if !out[i].UpdatedAt.Equal(out[j].UpdatedAt) {
+			return out[i].UpdatedAt.Before(out[j].UpdatedAt)
+		}
+		return out[i].ID < out[j].ID
+	})
+	if limit > 0 && len(out) > limit {
+		out = out[:limit]
+	}
+	return out, nil
 }
 
 type MemTasks struct {

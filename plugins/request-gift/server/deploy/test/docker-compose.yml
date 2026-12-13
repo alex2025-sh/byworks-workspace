@@ -1,0 +1,73 @@
+# Test environment for request-gift: MySQL, the plugin service, mock ITSM and
+# VIP OPS, and a poller standing in for XXL-Job.
+#
+#   cd plugins/request-gift/server/deploy/test
+#   docker compose up -d --build
+#   ./e2e.sh            # drives both flows through the API
+#   docker compose down -v
+#
+# Every token below is a test value. Do not reuse them anywhere real.
+name: request-gift-test
+
+x-tokens: &tokens
+  GATEWAY_TOKEN: test-gateway
+  ITSM_API_TOKEN: test-itsm-api
+  VIPOPS_API_TOKEN: test-vipops-api
+  ITSM_CALLBACK_TOKEN: test-itsm-callback
+  VIPOPS_CALLBACK_TOKEN: test-vipops-callback
+  JOB_TOKEN: test-job
+
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: test-root
+      MYSQL_DATABASE: giftrequest
+      MYSQL_USER: gift
+      MYSQL_PASSWORD: gift
+    ports: ["13306:3306"]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-ptest-root"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+  mock-external:
+    build: ../..
+    entrypoint: ["/mock-external"]
+    environment:
+      <<: *tokens
+      MOCK_LISTEN_ADDR: ":9090"
+      PLUGIN_BASE_URL: http://request-gift:8080
+      MOCK_ITSM_AUTO_APPROVE: "0"        # e.g. "30s" to approve every ticket by itself
+      MOCK_VIPOPS_PENDING_QUERIES: "1"   # first status query PENDING, the next SUCCESS
+      MOCK_VIPOPS_CALLBACK_DELAY: "0"    # e.g. "20s" to push SUCCESS back by itself
+    ports: ["19090:9090"]
+
+  request-gift:
+    build: ../..
+    depends_on:
+      mysql: { condition: service_healthy }
+      mock-external: { condition: service_started }
+    environment:
+      <<: *tokens
+      PLATFORM_ADAPTERS: http
+      ITSM_BASE_URL: http://mock-external:9090/itsm
+      VIPOPS_BASE_URL: http://mock-external:9090/vipops
+      MYSQL_DSN: gift:gift@tcp(mysql:3306)/giftrequest?parseTime=true
+      MYSQL_AUTO_MIGRATE: "true"
+      SERVICE_VERSION: test
+    ports: ["18080:8080"]
+
+  # Stands in for the XXL-Job heartbeat: resolves DISPATCHING / DISPATCH_PENDING.
+  poller:
+    image: curlimages/curl:8.11.1
+    depends_on: [request-gift]
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        while true; do
+          curl -fsS -X POST -H "Authorization: Bearer test-job" http://request-gift:8080/v1/jobs/poll-dispatch || true
+          echo
+          sleep "$${POLL_EVERY:-15}"
+        done
